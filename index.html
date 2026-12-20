@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pofak Dubai | Baked, Not Fried — Umaiboz Foods LLP</title>
+  <meta
+    name="description"
+    content="Pofak Dubai by Umaiboz Foods LLP — Premium Snacks Dubai Style, Baked Not Fried, 100% Vegetarian. Explore Cheese Ball, Korien Spicy, Sweet Corn Balls, Tomato Sizzling & Tamarind Corn Balls."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Official Clean Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <a href="#hero" class="header-logo" aria-label="Pofak Dubai Home">
+          <div class="logo-crest">
+            <span class="crest-top">UMAIBOZ FOODS LLP</span>
+            <span class="crest-main">Pofak <small>DUBAI</small></span>
+            <span class="crest-ar" lang="ar">بوفاك</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#bestsellers" class="nav-link">Shop</a>
+        <a href="#hotspots-story" class="nav-link">World of Pofak</a>
+        <a href="#craft" class="nav-link">About Us</a>
+        <a href="#distributor" class="nav-link">Become a Partner</a>
+        <a href="#contact-us" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="location-pill" title="Official Partner Line">
+          <span class="loc-dot"></span>
+          <a href="tel:+917012966955">+91 7012 966 955</a>
+        </div>
+
+        <button type="button" class="icon-circle-btn" id="openSearchBtn" aria-label="Search flavours">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="cart-pill-btn" id="openBasketBtn" aria-label="Open sample basket">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-text">Basket</span>
+          <span class="cart-dot" id="basketCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#bestsellers">Shop All Flavours</a>
+      <a href="#hotspots-story">World of Pofak</a>
+      <a href="#craft">How It's Baked</a>
+      <a href="#distributor">Become a Partner</a>
+      <a href="#contact-us">Contact (+91 7012 966 955)</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Slideshow -->
+    <section class="hero-slideshow" id="hero">
+      <div class="hero-slide-bg" id="heroSlideBg"></div>
+      <div class="container hero-stage">
+        <div class="hero-copy">
+          <span class="hero-eyebrow" id="heroFlavourTag">FLAVOUR 1 OF 6 &bull; BAKED, NOT FRIED</span>
+          <h1 class="hero-headline" id="heroTitle">CHEESE BALL</h1>
+          <p class="hero-subline" id="heroTagline">CRISPY &bull; CHEESY &bull; DELICIOUS</p>
+          <p class="hero-desc" id="heroDesc">
+            Premium snacks Dubai style by Umaiboz Foods LLP — light, oven-baked golden corn balls dusted in rich cheddar cheese.
+          </p>
+          <div class="hero-btn-row">
+            <a href="#bestsellers" class="btn-balaji">
+              <span>Explore Snacks</span>
+            </a>
+            <button type="button" class="btn-outline-hero" id="heroPosterBtn">
+              View Campaign Poster
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-pack-stage">
+          <img
+            id="heroPackImg"
+            src="assets/packs/01-cheese-ball-pack.jpg"
+            alt="Pofak Dubai Cheese Ball"
+            class="hero-pack-visual"
+          />
+        </div>
+      </div>
+
+      <div class="container hero-controls-bar">
+        <div class="hero-arrows">
+          <button type="button" class="slide-arrow" id="heroPrevBtn" aria-label="Previous slide">&larr;</button>
+          <button type="button" class="slide-arrow" id="heroNextBtn" aria-label="Next slide">&rarr;</button>
+          <span class="slide-counter" id="heroCounter">1 of 5</span>
+        </div>
+        <div class="hero-quick-tabs" id="heroQuickTabs"></div>
+      </div>
+    </section>
+
+    <!-- 2. Sunny Yellow Ticker Marquee -->
+    <section class="ticker-marquee" aria-label="Brand Highlights Marquee">
+      <div class="marquee-wrapper">
+        <div class="marquee-track" id="tickerTrack"></div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Hotspots Story Section -->
+    <section class="hotspot-section" id="hotspots-story">
+      <div class="container hotspot-grid">
+        <div class="hotspot-visual-col">
+          <div class="hotspot-board">
+            <img
+              src="assets/posters/01-cheese-ball.jpg"
+              alt="Pofak Dubai Baked Story Showcase"
+              class="hotspot-main-img"
+              id="hotspotShowcaseImg"
+            />
+            <button type="button" class="hotspot-dot active" style="left: 22%; top: 26%;" data-hotspot="0" aria-label="Baked Not Fried Craft">1</button>
+            <button type="button" class="hotspot-dot" style="left: 74%; top: 44%;" data-hotspot="1" aria-label="Dubai Style Flavours">2</button>
+            <button type="button" class="hotspot-dot" style="left: 44%; top: 78%;" data-hotspot="2" aria-label="100% Vegetarian Quality">3</button>
+          </div>
+        </div>
+
+        <div class="hotspot-text-col">
+          <h2 class="display-xl white">How Dubai-style baked snacks became a smash hit</h2>
+          <p class="lead-light">
+            From nostalgic Gulf <strong>Pofak (<span lang="ar">بوفاك</span>)</strong> memories to vibrant modern shelves — <strong>Umaiboz Foods LLP</strong> brings oven-baked corn balls and corn curls with unforgettable crunch and bold global seasonings.
+          </p>
+
+          <div class="hotspot-active-card" id="hotspotCard">
+            <span class="hotspot-card-label" id="hotspotCardLabel">HOTSPOT 01 &bull; BAKED CRAFT</span>
+            <h3 id="hotspotCardTitle">Baked, Not Fried (<span lang="ar">مخبوز</span>)</h3>
+            <p id="hotspotCardBody">
+              Every Pofak Dubai pack is precision oven-baked rather than deep-fried, delivering an airy, light crunch with clean seasoning delivery.
+            </p>
+          </div>
+
+          <a href="#craft" class="btn-balaji btn-yellow">
+            <span>Read On</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Header Text + Tilted Cards Showcase -->
+    <section class="bestsellers-section" id="bestsellers">
+      <div class="container header-text-block">
+        <h2 class="display-xl accent-dark">Binge on our<br />bestsellers!</h2>
+        <div class="header-text-sub">
+          <p>
+            From cheesy classics to Korean Flame heat, sweet corn crunch, tangy tomato, and bold tamarind — every craving is covered. Pick one, or stock all!
+          </p>
+          <a href="#shop-grid" class="btn-balaji">
+            <span>Shop All</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="tilted-cards-outer">
+        <div class="tilted-cards-track" id="tiltedCardsTrack"></div>
+      </div>
+
+      <div class="container shop-grid-wrap" id="shop-grid">
+        <div class="shop-filter-bar">
+          <div class="filter-pills" id="filterPills">
+            <button type="button" class="filter-pill active" data-filter="all">All Flavours (6)</button>
+            <button type="button" class="filter-pill" data-filter="corn-balls">Corn Balls</button>
+            <button type="button" class="filter-pill" data-filter="corn-curls">Corn Curls</button>
+            <button type="button" class="filter-pill" data-filter="spicy-tangy">Spicy &amp; Tangy</button>
+            <button type="button" class="filter-pill" data-filter="sweet-cheesy">Sweet &amp; Cheesy</button>
+          </div>
+          <input
+            type="search"
+            id="flavourSearchInput"
+            class="shop-search-input"
+            placeholder="Search Pofak flavours..."
+            aria-label="Search Pofak flavours"
+          />
+        </div>
+
+        <div class="balaji-product-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Sliding Text Value Bar -->
+    <section class="sliding-text-section" aria-label="Product Attributes">
+      <div class="sliding-track" id="slidingTextTrack"></div>
+    </section>
+
+    <!-- 6. EXACT BALAJI MODEL: "Become our partner" Animated Claw Crane Scalloped Ticket Card -->
+    <section class="distributor-section" id="distributor">
+      <div class="container">
+        <div class="claw-ticket-wrapper">
+          <!-- Scalloped Yellow Ticket Background & Inner White Border (SVG guarantees perfect curved corners at every size) -->
+          <svg class="ticket-frame-svg" viewBox="0 0 1200 470" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Outer yellow ticket shape with 4 concave quarter-circle corners -->
+            <path
+              d="M 88,0 L 1112,0 A 88,88 0 0 0 1200,88 L 1200,382 A 88,88 0 0 0 1112,470 L 88,470 A 88,88 0 0 0 0,382 L 0,88 A 88,88 0 0 0 88,0 Z"
+              fill="#FFCC00"
+            />
+            <!-- Inner crisp white outline matching the curved ticket corners -->
+            <path
+              d="M 96,18 L 1104,18 A 94,94 0 0 0 1182,96 L 1182,374 A 94,94 0 0 0 1104,452 L 96,452 A 94,94 0 0 0 18,374 L 18,96 A 94,94 0 0 0 96,18 Z"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="4"
+            />
+          </svg>
+
+          <div class="claw-ticket-grid">
+            <!-- Left Text Column -->
+            <div class="claw-copy-col">
+              <div class="claw-heading-wrap">
+                <h2 class="claw-heading">
+                  Become our<br />
+                  <span class="claw-word-spark">
+                    partner
+                    <span class="burst-strokes" aria-hidden="true">
+                      <i></i><i></i><i></i>
+                    </span>
+                  </span>
+                </h2>
+              </div>
+              <p class="claw-desc">
+                Join the <strong>Umaiboz Foods LLP</strong> network and together, let’s bring <strong>Pofak Dubai</strong> baked snacks to every household and shelf!
+              </p>
+              <div class="claw-cta-row">
+                <a href="#contact-us" class="btn-green-pill">Connect With Us</a>
+                <a href="tel:+917012966955" class="claw-phone-chip">+91 7012 966 955</a>
+              </div>
+            </div>
+
+            <!-- Right Animated Claw Crane + Pofak Pack Stack -->
+            <div class="claw-stage-col" aria-label="Animated Claw Machine grabbing Pofak Dubai snack pack">
+              <!-- Animated Crane Assembly -->
+              <div class="crane-rig">
+                <div class="crane-gantry">
+                  <svg class="crane-svg" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- White corrugated cable hoses on left & right -->
+                    <path class="crane-hose" d="M78 0 C62 45, 76 80, 92 104" stroke="#F4F5F7" stroke-width="11" stroke-linecap="round" stroke-dasharray="6 4"/>
+                    <path class="crane-hose" d="M142 0 C158 45, 144 80, 128 104" stroke="#F4F5F7" stroke-width="11" stroke-linecap="round" stroke-dasharray="6 4"/>
+                    <!-- Center vertical steel rod -->
+                    <rect x="103" y="0" width="14" height="92" rx="4" fill="url(#steelGrad)"/>
+                    <!-- Mechanical claw hub -->
+                    <rect x="92" y="74" width="36" height="32" rx="6" fill="url(#steelGrad)" stroke="#475569" stroke-width="2"/>
+                    <circle cx="110" cy="90" r="6" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                    <!-- Left prong -->
+                    <path class="claw-prong-left" d="M95 102 L48 158 L64 218 L76 212 L64 160 L103 110 Z" fill="url(#steelGrad)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- Center prong -->
+                    <path d="M107 104 L106 168 L114 168 L113 104 Z" fill="#64748B"/>
+                    <!-- Right prong -->
+                    <path class="claw-prong-right" d="M125 102 L172 158 L156 218 L144 212 L156 160 L117 110 Z" fill="url(#steelGrad)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+                    <defs>
+                      <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#F8FAFC"/>
+                        <stop offset="50%" stop-color="#94A3B8"/>
+                        <stop offset="100%" stop-color="#475569"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+
+                  <!-- Grabbed Pofak Pack swinging inside the claw -->
+                  <div class="claw-held-pack">
+                    <img
+                      id="clawHeldPackImg"
+                      src="assets/packs/01-cheese-ball-pack.jpg"
+                      alt="Pofak Dubai pack lifted by claw"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pile of Pofak Dubai Snack Packs at bottom-right -->
+              <div class="claw-pack-pile" aria-hidden="true">
+                <img src="assets/packs/03-sweet-corn-balls-pack.jpg" alt="" class="pile-pack pile-1" />
+                <img src="assets/packs/04-tomato-sizzling-pack.jpg" alt="" class="pile-pack pile-2" />
+                <img src="assets/packs/02-korien-spicy-pack.jpg" alt="" class="pile-pack pile-3" />
+                <img src="assets/packs/06-tamarind-corn-balls-pack.jpg" alt="" class="pile-pack pile-4" />
+                <img src="assets/packs/01-cheese-ball-pack.jpg" alt="" class="pile-pack pile-5" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. "The craft behind the crunch" + Unified Showcase -->
+    <section class="craft-section" id="craft">
+      <div class="container header-text-block">
+        <h2 class="display-xl accent-dark">The craft behind<br />the crunch</h2>
+        <div class="header-text-sub">
+          <p>
+            Baked, not fried (<span lang="ar">مخبوز</span>) — crafted with selected golden corn, layered global seasonings, and sealed freshness under 100% vegetarian quality standards.
+          </p>
+          <button type="button" class="btn-balaji" id="explorePostersBtn">
+            <span>Explore Posters</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="craft-showcase-box">
+          <div class="craft-showcase-grid">
+            <div class="craft-poster-preview">
+              <img id="craftPreviewImg" src="assets/posters/02-korien-spicy.jpg" alt="Pofak Dubai Campaign Showcase" />
+            </div>
+            <div class="craft-steps-col">
+              <div class="craft-step-pill active" data-craft-poster="02-korien-spicy">
+                <strong>01. Bold Seasonings</strong>
+                <span>Korean Flame heat, Cheddar Cheese, Sweet Corn, Sizzling Tomato &amp; Tangy Tamarind.</span>
+              </div>
+              <div class="craft-step-pill" data-craft-poster="03-sweet-corn-balls">
+                <strong>02. Baked, Not Fried</strong>
+                <span>Light oven-baked crunch without greasy heaviness — marked مخبوز on every pouch.</span>
+              </div>
+              <div class="craft-step-pill" data-craft-poster="04-tomato-sizzling">
+                <strong>03. 100% Vegetarian</strong>
+                <span>Pure vegetarian corn snacks crafted for families, kids, and young snackers.</span>
+              </div>
+              <div class="craft-step-pill" data-craft-poster="06-tamarind-corn-balls">
+                <strong>04. Shelf-Ready Dubai Identity</strong>
+                <span>High-contrast foil packaging with Arabic &amp; English branding by Umaiboz Foods LLP.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Testimonial Quote Card -->
+    <section class="testimonial-section">
+      <div class="container">
+        <div class="testimonial-blue-card">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <blockquote class="testimonial-quote" id="testimonialQuote">
+            At Umaiboz Foods LLP, we treat our distributors and retail partners as family. Our mission with Pofak Dubai is simple — deliver unmatched baked crunch, bold flavours, and unstoppable shelf appeal.
+          </blockquote>
+          <div class="testimonial-footer">
+            <div>
+              <strong id="testimonialAuthor">Umaiboz Foods LLP</strong>
+              <span id="testimonialRole">Makers of Pofak Dubai &bull; +91 7012 966 955</span>
+            </div>
+            <div class="testimonial-arrows">
+              <button type="button" class="testi-arrow" id="testiPrevBtn" aria-label="Previous quote">&larr;</button>
+              <button type="button" class="testi-arrow" id="testiNextBtn" aria-label="Next quote">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Today's Hot & Crispy Flavours -->
+    <section class="crispy-news-section" id="crispy-stories">
+      <div class="container">
+        <div class="crispy-header">
+          <h2 class="display-xl accent-dark">Today’s hot &amp;<br />crispy flavours</h2>
+          <a href="#bestsellers" class="btn-balaji">
+            <span>View All</span>
+          </a>
+        </div>
+
+        <div class="crispy-grid" id="crispyGrid"></div>
+      </div>
+    </section>
+
+    <!-- 10. Yellow Contact Us & Partner Section -->
+    <section class="contact-section" id="contact-us">
+      <div class="container">
+        <div class="contact-yellow-shell">
+          <div class="contact-left-col">
+            <h2 class="display-xl dark">Contact Us</h2>
+
+            <div class="contact-info-block">
+              <p class="contact-company"><strong>Umaiboz Foods LLP</strong></p>
+              <p>Brand: <strong>POFAK DUBAI (<span lang="ar">بوفاك</span>)</strong></p>
+              <p>Category: Premium Snacks Dubai Style &bull; Baked, Not Fried &bull; 100% Vegetarian</p>
+            </div>
+
+            <div class="contact-divider-row">
+              <div>
+                <span>Partner &amp; Distributor Phone :</span>
+                <strong><a href="tel:+917012966955">+91 7012 966 955</a></strong>
+              </div>
+              <div>
+                <span>WhatsApp Inquiries :</span>
+                <strong><a href="https://wa.me/917012966955" target="_blank" rel="noopener noreferrer">+91 7012 966 955</a></strong>
+              </div>
+            </div>
+
+            <form class="partner-inline-form" id="partnerForm" novalidate>
+              <h4>Become a Partner Inquiry</h4>
+              <div class="form-two-col">
+                <input type="text" id="partnerName" placeholder="Your Name *" required />
+                <input type="text" id="businessName" placeholder="Firm / Store Name *" required />
+              </div>
+              <div class="form-two-col">
+                <input type="tel" id="partnerPhone" placeholder="Mobile / WhatsApp *" required />
+                <input type="text" id="partnerCity" placeholder="City &amp; State *" required />
+              </div>
+              <select id="partnerType">
+                <option value="Authorized Distributor">Partnership: Authorized Distributor</option>
+                <option value="Super Stockist">Partnership: Super Stockist</option>
+                <option value="Retail / Supermarket">Partnership: Retail / Supermarket</option>
+                <option value="Wholesale Dealer">Partnership: Wholesale Dealer</option>
+              </select>
+              <div class="partner-checks" id="partnerFlavourChecks"></div>
+              <button type="submit" class="btn-green-pill btn-full">
+                Send Partner Inquiry via WhatsApp
+              </button>
+              <div class="form-feedback" id="formFeedback" hidden></div>
+            </form>
+          </div>
+
+          <div class="contact-right-col">
+            <img src="assets/packs/04-tomato-sizzling-pack.jpg" alt="Pofak Dubai Tomato Sizzling" class="contact-img-one" />
+            <img src="assets/packs/06-tamarind-corn-balls-pack.jpg" alt="Pofak Dubai Tamarind Corn Balls" class="contact-img-two" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Dark Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-crest">
+          <span>POFAK DUBAI</span>
+          <small>UMAIBOZ FOODS LLP</small>
+        </div>
+        <p>
+          Premium Snacks Dubai Style &bull; Baked, Not Fried &bull; 100% Vegetarian. Crafted with iconic flavours across Corn Balls &amp; Corn Curls.
+        </p>
+        <p class="footer-phone-line">
+          Partner Desk: <a href="tel:+917012966955">+91 7012 966 955</a>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#bestsellers">Cheese Ball (1 of 6)</a></li>
+          <li><a href="#bestsellers">Korien Spicy (2 of 6)</a></li>
+          <li><a href="#bestsellers">Sweet Corn Balls (3 of 6)</a></li>
+          <li><a href="#bestsellers">Tomato Sizzling (4 of 6)</a></li>
+          <li><a href="#bestsellers">Tamarind Corn Balls (6 of 6)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>World of Pofak</h4>
+        <ul>
+          <li><a href="#hotspots-story">Baked Craft Story</a></li>
+          <li><a href="#craft">The Craft Behind Crunch</a></li>
+          <li><a href="#crispy-stories">Campaign Posters</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#distributor">Become a Partner</a></li>
+          <li><a href="#contact-us">Connect With Us</a></li>
+          <li><a href="tel:+917012966955">+91 7012 966 955</a></li>
+        </ul>
+        <button type="button" class="advisory-btn" id="openAdvisoryBtn">
+          Official Partner Notice
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="currentYear">2026</span> Umaiboz Foods LLP &bull; Pofak Dubai</p>
+        <p>BAKED, NOT FRIED &bull; 100% VEGETARIAN &bull; PREMIUM QUALITY</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Flavour & Poster Quick-View Modal -->
+  <div class="modal-overlay" id="flavourModal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <div class="modal-view-tabs">
+            <button type="button" class="view-tab active" data-view="pack">Pack View</button>
+            <button type="button" class="view-tab" data-view="poster">Campaign Poster</button>
+          </div>
+          <img id="modalImage" src="" alt="" class="modal-img" />
+        </div>
+        <div class="modal-body">
+          <span class="modal-series" id="modalBadge">FLAVOUR 1 OF 6</span>
+          <div class="modal-ar" id="modalArabic" lang="ar"></div>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-tag" id="modalTagline"></p>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-specs">
+            <div><span>Format</span><strong id="modalFormat"></strong></div>
+            <div><span>Style</span><strong>Baked, Not Fried</strong></div>
+            <div><span>Dietary</span><strong>100% Vegetarian</strong></div>
+            <div><span>Company</span><strong>Umaiboz Foods LLP</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-balaji" id="modalAddBasketBtn">
+              <span>+ Add to Partner Basket</span>
+            </button>
+            <a href="#contact-us" class="btn-green-pill" id="modalPartnerJumpBtn">
+              Partner Inquiry
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yellow Official Partner Notice Modal -->
+  <div class="modal-overlay" id="advisoryModal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="advisory-popup-card">
+      <button type="button" class="modal-close" id="closeAdvisoryBtn" aria-label="Close">&times;</button>
+      <h2 class="advisory-heading">Official Partner Notice</h2>
+      <p class="advisory-sub">
+        For verified distributorship, wholesale, and retail supply inquiries for <strong>POFAK DUBAI</strong> by <strong>Umaiboz Foods LLP</strong>, please connect strictly via our official partner number:
+      </p>
+      <p class="advisory-phone"><a href="tel:+917012966955">+91 7012 966 955</a></p>
+    </div>
+  </div>
+
+  <!-- Partner Sample Basket Drawer -->
+  <aside class="drawer-overlay" id="basketDrawer" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3>Your Partner Basket</h3>
+          <p>Selected Pofak Dubai flavours</p>
+        </div>
+        <button type="button" class="modal-close" id="closeBasketBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="drawer-body" id="basketItems"></div>
+      <div class="drawer-footer">
+        <a href="#contact-us" class="btn-green-pill btn-full" id="proceedPartnerFormBtn">
+          Go to Partner Form
+        </a>
+        <a href="tel:+917012966955" class="btn-balaji" style="width:100%;">
+          <span>Call +91 7012 966 955</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
