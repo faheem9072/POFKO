@@ -43,6 +43,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+main,
+section,
+footer {
+  overflow-x: clip;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -1959,7 +1965,7 @@ h4 {
   color: var(--ink-muted);
 }
 
-/* ---------------- MOBILE-FIRST BREAKPOINTS ---------------- */
+/* ---------------- MOBILE-FIRST REFINEMENTS (< 680px & < 900px) ---------------- */
 @media (max-width: 900px) {
   .main-nav {
     display: none;
@@ -1969,13 +1975,284 @@ h4 {
     display: flex;
   }
 
+  .header-inner {
+    min-height: 64px;
+    gap: 8px;
+  }
+
   .btn-dealer-nav {
     padding: 8px 12px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
   }
 
   .header-umaiboz-logo {
-    height: 38px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 679px) {
+  .flyer-slide {
+    min-height: 390px;
+    padding: 26px 46px 46px;
+    gap: 16px;
+  }
+
+  .flyer-copy h2 {
+    font-size: 1.55rem;
+  }
+
+  .flyer-copy p {
+    font-size: 0.88rem;
+  }
+
+  .flyer-pack-a {
+    width: 112px;
+  }
+
+  .flyer-pack-b {
+    width: 98px;
+  }
+
+  .slider-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 1.25rem;
+  }
+
+  .slider-arrow.prev {
+    left: 8px;
+  }
+
+  .slider-arrow.next {
+    right: 8px;
+  }
+
+  /* Sleek 50/50 Two-Worlds Toggle on Phone */
+  .world-toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .world-toggle-btn {
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 0.92rem;
+    gap: 8px;
+  }
+
+  .world-toggle-btn img {
+    height: 28px;
+    max-width: 50px;
+  }
+
+  .world-stage {
+    padding: 22px 18px 24px;
+    border-radius: 24px;
+  }
+
+  .world-copy {
+    text-align: center;
+  }
+
+  .world-brand-badge,
+  .world-pack-pills,
+  .world-cta-row {
+    justify-content: center;
+  }
+
+  .world-headline {
+    font-size: 1.95rem;
+  }
+
+  .world-desc {
+    font-size: 0.88rem;
+    margin-inline: auto;
+  }
+
+  .floating-chips .c5,
+  .floating-chips .c6 {
+    display: none;
+  }
+
+  .pack-3d-card {
+    width: min(200px, 60%);
+  }
+
+  /* Story Mobile Polish */
+  .story-section {
+    padding: 40px 0;
+  }
+
+  .story-collage-frames {
+    gap: 12px;
+  }
+
+  .frame-plus {
+    width: 28px;
+    height: 28px;
+    top: -8px;
+    right: -8px;
+    font-size: 1rem;
+  }
+
+  /* Tilted Flavours Mobile Cards */
+  .tilted-card {
+    width: 204px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .tilted-card h3 {
+    font-size: 1.05rem;
+  }
+
+  /* Mood Picker Mobile */
+  .mood-box {
+    padding: 22px 16px;
+    border-radius: 24px;
+  }
+
+  .mood-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .mood-results-grid {
+    gap: 10px;
+  }
+
+  .mood-card {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .mood-card img {
+    width: 100%;
+    max-width: 108px;
+  }
+
+  /* Crisp 2-Column Mobile Catalogue Grid */
+  .cat-filter-bar {
+    gap: 8px;
+  }
+
+  .cat-filter-btn {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
+  .cat-filter-btn img {
+    height: 24px;
+    max-width: 44px;
+  }
+
+  .catalogue-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .cat-card {
+    padding: 10px 10px 12px;
+    border-radius: 18px;
+  }
+
+  .cat-stage {
+    padding: 12px 8px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+
+  .cat-stage img {
+    width: 100%;
+    max-width: 126px;
+  }
+
+  .cat-chip {
+    top: 6px;
+    left: 6px;
+    font-size: 0.6rem;
+    padding: 3px 7px;
+  }
+
+  .cat-card h3 {
+    font-size: 1.02rem;
+  }
+
+  .cat-tag {
+    font-size: 0.68rem;
+    margin-bottom: 6px;
+  }
+
+  .cat-card p {
+    display: none;
+  }
+
+  .cat-view-btn {
+    padding: 8px 10px;
+    font-size: 0.76rem;
+  }
+
+  /* Claw Ticket Banner Mobile Proportions */
+  .claw-ticket-banner {
+    background: var(--imbo-yellow);
+    border-radius: 26px;
+    outline: 3px solid #fff;
+    outline-offset: -12px;
+    min-height: auto;
+  }
+
+  .ticket-frame-svg {
+    display: none;
+  }
+
+  .dealer-banner-grid {
+    padding: 28px 20px 0;
+    text-align: center;
+  }
+
+  .dealer-banner-copy p {
+    margin-inline: auto;
+    font-size: 0.9rem;
+  }
+
+  .dealer-banner-actions {
+    justify-content: center;
+  }
+
+  .claw-stage-col {
+    height: 270px;
+  }
+
+  .crane-svg {
+    width: 148px;
+  }
+
+  .claw-held-pack {
+    width: 104px;
+    margin-top: -90px;
+  }
+
+  .claw-pack-pile {
+    height: 112px;
+  }
+
+  .pile-pack {
+    width: 82px;
+  }
+
+  /* Contact & Footer Mobile */
+  .contact-card-dark {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .contact-pill-item {
+    font-size: 0.8rem;
+    padding: 8px 14px;
   }
 }
 
