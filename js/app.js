@@ -218,6 +218,8 @@
         slide.classList.add("is-unwrapped");
         title.textContent = "Merry Christmas from Umaiboz";
         sub.textContent = "Unwrapped joy! Enjoy crisp Imbo & baked POFAK Dubai snacks with everyone.";
+        // Pause briefly so the unwrap animation can be enjoyed, then keep rotating automatically
+        restartFlyerTimer(el.flyerSlides.children.length, 7000);
       });
     } else if (festiveMode === "newyear" || festiveMode === "midnight") {
       const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
@@ -267,7 +269,13 @@
   }
 
   function initFlyerSlider() {
-    const regularHtml = flyers
+    const showChristmas = festiveMode === "christmas";
+    const activeFlyers = flyers.filter((f) => {
+      if (f.id === "christmas") return false; // Never show duplicate static Christmas template; festive Christmas only shows until Dec 25
+      return true;
+    });
+
+    const regularHtml = activeFlyers
       .map((f) => {
         if (f.image) {
           return `
@@ -296,7 +304,7 @@
       .join("");
 
     let festiveHtml = "";
-    if (festiveMode === "christmas") {
+    if (showChristmas) {
       festiveHtml = buildChristmasSlideHtml();
     } else if (festiveMode === "newyear" || festiveMode === "midnight") {
       festiveHtml = buildNewYearSlideHtml();
@@ -333,9 +341,7 @@
     el.flyerShell.addEventListener("mouseleave", () => restartFlyerTimer(totalSlides));
 
     wireFestiveSlide();
-    if (!festiveMode) {
-      restartFlyerTimer(totalSlides);
-    }
+    restartFlyerTimer(totalSlides);
   }
 
   function setFlyerSlide(idx) {
@@ -346,12 +352,11 @@
     });
   }
 
-  function restartFlyerTimer(totalSlides = el.flyerSlides.children.length) {
+  function restartFlyerTimer(totalSlides = el.flyerSlides.children.length, delayMs = 4500) {
     clearInterval(flyerTimer);
-    if (festiveMode && state.flyerIndex === 0) return;
     flyerTimer = setInterval(() => {
       setFlyerSlide((state.flyerIndex + 1) % totalSlides);
-    }, 5200);
+    }, delayMs);
   }
 
   /* ---------------- 3. BRAND SWITCH ("Two worlds, one crunch") + 3D PACKET ---------------- */
