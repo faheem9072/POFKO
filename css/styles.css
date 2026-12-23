@@ -1027,9 +1027,13 @@ h4 {
   display: flex;
   gap: 22px;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
   padding: 18px max(4vw, calc((100vw - var(--container-w)) / 2)) 26px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tilted-scroll-row::-webkit-scrollbar {
+  display: none;
 }
 
 .tilted-card {

@@ -345,14 +345,65 @@
       </div>
     `;
 
-    el.tiltedScrollRow.innerHTML = realCards + placeholder12;
+    const rowHtml = realCards + placeholder12;
+    el.tiltedScrollRow.innerHTML = rowHtml + rowHtml;
+
+    let paused = false;
+    let resumeTimer = null;
+    const row = el.tiltedScrollRow;
+
+    function autoMove() {
+      if (!paused && row.scrollWidth > row.clientWidth) {
+        row.scrollLeft += 0.9;
+        const half = row.scrollWidth / 2;
+        if (row.scrollLeft >= half) {
+          row.scrollLeft -= half;
+        }
+      }
+      requestAnimationFrame(autoMove);
+    }
+
+    row.addEventListener("mouseenter", () => {
+      paused = true;
+    });
+    row.addEventListener("mouseleave", () => {
+      paused = false;
+    });
+    row.addEventListener(
+      "touchstart",
+      () => {
+        clearTimeout(resumeTimer);
+        paused = true;
+      },
+      { passive: true }
+    );
+    row.addEventListener("touchend", () => {
+      resumeTimer = setTimeout(() => {
+        paused = false;
+      }, 1500);
+    });
 
     el.tiltedPrevBtn.addEventListener("click", () => {
-      el.tiltedScrollRow.scrollBy({ left: -280, behavior: "smooth" });
+      paused = true;
+      clearTimeout(resumeTimer);
+      if (row.scrollLeft < 280) {
+        row.scrollLeft += row.scrollWidth / 2;
+      }
+      row.scrollBy({ left: -280, behavior: "smooth" });
+      resumeTimer = setTimeout(() => {
+        paused = false;
+      }, 1800);
     });
     el.tiltedNextBtn.addEventListener("click", () => {
-      el.tiltedScrollRow.scrollBy({ left: 280, behavior: "smooth" });
+      paused = true;
+      clearTimeout(resumeTimer);
+      row.scrollBy({ left: 280, behavior: "smooth" });
+      resumeTimer = setTimeout(() => {
+        paused = false;
+      }, 1800);
     });
+
+    requestAnimationFrame(autoMove);
   }
 
   /* ---------------- 7. MOOD FLAVOUR PICKER ---------------- */
