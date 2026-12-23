@@ -10,6 +10,23 @@
   };
 
   let flyerTimer = null;
+  let nyCountdownTimer = null;
+  const festiveMode = detectFestiveMode();
+
+  function detectFestiveMode() {
+    const preview = new URLSearchParams(window.location.search).get("preview");
+    if (preview === "christmas" || preview === "newyear" || preview === "midnight") {
+      return preview;
+    }
+    const now = new Date();
+    const m = now.getMonth();
+    const d = now.getDate();
+    if (m === 11 && d <= 25) return "christmas";
+    if ((m === 11 && d >= 26) || (m === 0 && d <= 2)) {
+      return now >= new Date(2027, 0, 1, 0, 0, 0) ? "midnight" : "newyear";
+    }
+    return null;
+  }
 
   const el = {
     flyerShell: document.getElementById("flyerShell"),
@@ -68,9 +85,189 @@
     mobileNav: document.getElementById("mobileNav"),
   };
 
-  /* ---------------- 2. HERO SEASONAL FLYER SLIDER ---------------- */
+  /* ---------------- 2. HERO SEASONAL FLYER SLIDER (+ FESTIVE FIRST SLIDE) ---------------- */
+  function buildChristmasSlideHtml() {
+    const snow = Array.from({ length: 20 })
+      .map((_, i) => {
+        const left = (i * 5 + (i % 3) * 2) % 98;
+        const dur = (5 + (i % 5) * 1.1).toFixed(1);
+        const delay = ((i % 7) * -0.8).toFixed(1);
+        return `<span class="snowflake" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s"></span>`;
+      })
+      .join("");
+
+    const confettiPieces = Array.from({ length: 14 })
+      .map((_, i) => {
+        const angle = (i / 14) * Math.PI * 2;
+        const dist = 85 + (i % 3) * 35;
+        const bx = `${Math.round(Math.cos(angle) * dist)}px`;
+        const by = `${Math.round(Math.sin(angle) * dist - 60)}px`;
+        const br = `${i * 35}deg`;
+        const colors = ["#facc15", "#ef4444", "#22c55e", "#fde047"];
+        return `<span class="burst-piece" style="background:${colors[i % colors.length]};--bx:${bx};--by:${by};--br:${br}"></span>`;
+      })
+      .join("");
+
+    return `
+      <div class="festive-slide festive-xmas" id="festiveXmasSlide">
+        <div class="snow-layer" aria-hidden="true">${snow}</div>
+        <div class="festive-inner">
+          <div class="festive-copy">
+            <div class="festive-brand-row">
+              <img src="${logos.umaiboz}" alt="UMAIBOZ FOODS LLP" />
+              <span class="festive-pill">SEASON’S GREETINGS</span>
+            </div>
+            <h2 class="festive-heading" id="xmasTitle">A Festive Crunch Awaits!</h2>
+            <p class="festive-sub" id="xmasSub">
+              Celebrate the season with crispy Imbo &amp; baked POFAK Dubai snacks from Umaiboz.
+            </p>
+            <div class="xmas-greeting">
+              <a href="#catalogue" class="btn-pill flyer-cta-btn">Explore Festive Snacks &rarr;</a>
+            </div>
+          </div>
+
+          <div class="gift-stage" id="giftStage">
+            <div class="gift-pop-packs" aria-hidden="true">
+              <img src="assets/imbo/imbo-rings.jpg" alt="" class="pop-pack pp1" />
+              <img src="assets/puffka/puffka-cheese-ball.jpg" alt="" class="pop-pack pp2" />
+              <img src="assets/imbo/imbo-pani-puri.jpg" alt="" class="pop-pack pp3" />
+              <img src="assets/puffka/puffka-tomato-sizzling.jpg" alt="" class="pop-pack pp4" />
+            </div>
+            <div class="gift-burst-confetti" aria-hidden="true">${confettiPieces}</div>
+            <button type="button" class="gift-box-btn" id="xmasGiftBtn" aria-label="Tap to unwrap the crunch">
+              <div class="gift-lid"><div class="gift-bow"></div></div>
+              <div class="gift-body"></div>
+            </button>
+            <span class="gift-tap-label">Tap to unwrap the crunch</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildNewYearFireworksHtml() {
+    const centers = [
+      { left: "18%", top: "24%" },
+      { left: "82%", top: "22%" },
+      { left: "26%", top: "74%" },
+      { left: "78%", top: "70%" },
+    ];
+    return centers
+      .map((c, ci) => {
+        const sparks = Array.from({ length: 10 })
+          .map((_, i) => {
+            const a = (i / 10) * Math.PI * 2;
+            const d = 48 + (i % 2) * 26;
+            const fx = `${Math.round(Math.cos(a) * d)}px`;
+            const fy = `${Math.round(Math.sin(a) * d)}px`;
+            const cls = i % 3 === 0 ? "red" : i % 3 === 1 ? "orange" : "";
+            return `<span class="fw-chip ${cls}" style="--fx:${fx};--fy:${fy};animation-delay:${(ci * 0.35).toFixed(2)}s"></span>`;
+          })
+          .join("");
+        return `<div class="fw-cluster" style="left:${c.left};top:${c.top}">${sparks}</div>`;
+      })
+      .join("");
+  }
+
+  function buildNewYearSlideHtml() {
+    return `
+      <div class="festive-slide festive-ny" id="festiveNySlide">
+        <div class="ny-fireworks" id="nyFireworks" aria-hidden="true" hidden>
+          ${buildNewYearFireworksHtml()}
+        </div>
+        <div class="festive-inner">
+          <div class="festive-copy">
+            <div class="festive-brand-row">
+              <img src="${logos.umaiboz}" alt="UMAIBOZ FOODS LLP" />
+              <span class="festive-pill" id="nyBadge">COUNTDOWN TO 2027</span>
+            </div>
+            <h2 class="festive-heading" id="nyTitle">Counting Down to Crunch 2027!</h2>
+            <p class="festive-sub" id="nySub">
+              Get ready to ring in the New Year with Umaiboz — Imbo &amp; POFAK Dubai snacks.
+            </p>
+            <div class="ny-countdown" id="nyCountdown">
+              <div class="ny-unit"><strong id="nyDays">00</strong><span>Days</span></div>
+              <div class="ny-unit"><strong id="nyHours">00</strong><span>Hours</span></div>
+              <div class="ny-unit"><strong id="nyMins">00</strong><span>Mins</span></div>
+              <div class="ny-unit"><strong id="nySecs">00</strong><span>Secs</span></div>
+            </div>
+            <a href="#catalogue" class="btn-pill flyer-cta-btn">Explore All Flavours &rarr;</a>
+          </div>
+
+          <div class="ny-packs-row">
+            <img src="assets/puffka/puffka-korien-spicy.jpg" alt="POFAK Dubai Korien Spicy" />
+            <img src="assets/imbo/imbo-yummy-pasta.jpg" alt="Imbo Yummy Pasta" />
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function wireFestiveSlide() {
+    if (festiveMode === "christmas") {
+      const slide = document.getElementById("festiveXmasSlide");
+      const stage = document.getElementById("giftStage");
+      const btn = document.getElementById("xmasGiftBtn");
+      const title = document.getElementById("xmasTitle");
+      const sub = document.getElementById("xmasSub");
+      if (!btn || !stage || !slide) return;
+
+      btn.addEventListener("click", () => {
+        if (stage.classList.contains("is-unwrapped")) return;
+        stage.classList.add("is-unwrapped");
+        slide.classList.add("is-unwrapped");
+        title.textContent = "Merry Christmas from Umaiboz";
+        sub.textContent = "Unwrapped joy! Enjoy crisp Imbo & baked POFAK Dubai snacks with everyone.";
+      });
+    } else if (festiveMode === "newyear" || festiveMode === "midnight") {
+      const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      const fw = document.getElementById("nyFireworks");
+      const cd = document.getElementById("nyCountdown");
+      const badge = document.getElementById("nyBadge");
+      const title = document.getElementById("nyTitle");
+      const sub = document.getElementById("nySub");
+
+      function showMidnightCelebration() {
+        clearInterval(nyCountdownTimer);
+        if (fw) fw.hidden = false;
+        if (cd) cd.hidden = true;
+        if (badge) badge.textContent = "CELEBRATION 2027";
+        if (title) title.textContent = "Happy New Year 2027";
+        if (sub) sub.textContent = "Wishing you crisp joy & bold flavours all year long — from Umaiboz Foods LLP!";
+      }
+
+      if (festiveMode === "midnight") {
+        showMidnightCelebration();
+        return;
+      }
+
+      function tickCountdown() {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          showMidnightCelebration();
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const set = (id, val) => {
+          const node = document.getElementById(id);
+          if (node) node.textContent = String(val).padStart(2, "0");
+        };
+        set("nyDays", d);
+        set("nyHours", h);
+        set("nyMins", m);
+        set("nySecs", s);
+      }
+
+      tickCountdown();
+      nyCountdownTimer = setInterval(tickCountdown, 1000);
+    }
+  }
+
   function initFlyerSlider() {
-    el.flyerSlides.innerHTML = flyers
+    const regularHtml = flyers
       .map((f) => {
         if (f.image) {
           return `
@@ -98,7 +295,17 @@
       })
       .join("");
 
-    el.flyerDots.innerHTML = flyers
+    let festiveHtml = "";
+    if (festiveMode === "christmas") {
+      festiveHtml = buildChristmasSlideHtml();
+    } else if (festiveMode === "newyear" || festiveMode === "midnight") {
+      festiveHtml = buildNewYearSlideHtml();
+    }
+
+    el.flyerSlides.innerHTML = festiveHtml + regularHtml;
+    const totalSlides = el.flyerSlides.children.length;
+
+    el.flyerDots.innerHTML = Array.from({ length: totalSlides })
       .map(
         (_, i) =>
           `<button type="button" class="slider-dot ${i === 0 ? "active" : ""}" data-flyer-idx="${i}" aria-label="Slide ${i + 1}"></button>`
@@ -106,25 +313,29 @@
       .join("");
 
     el.flyerPrevBtn.addEventListener("click", () => {
-      setFlyerSlide((state.flyerIndex - 1 + flyers.length) % flyers.length);
-      restartFlyerTimer();
+      setFlyerSlide((state.flyerIndex - 1 + totalSlides) % totalSlides);
+      restartFlyerTimer(totalSlides);
     });
 
     el.flyerNextBtn.addEventListener("click", () => {
-      setFlyerSlide((state.flyerIndex + 1) % flyers.length);
-      restartFlyerTimer();
+      setFlyerSlide((state.flyerIndex + 1) % totalSlides);
+      restartFlyerTimer(totalSlides);
     });
 
     el.flyerDots.addEventListener("click", (e) => {
       const dot = e.target.closest("[data-flyer-idx]");
       if (!dot) return;
       setFlyerSlide(Number(dot.dataset.flyerIdx));
-      restartFlyerTimer();
+      restartFlyerTimer(totalSlides);
     });
 
     el.flyerShell.addEventListener("mouseenter", () => clearInterval(flyerTimer));
-    el.flyerShell.addEventListener("mouseleave", restartFlyerTimer);
-    restartFlyerTimer();
+    el.flyerShell.addEventListener("mouseleave", () => restartFlyerTimer(totalSlides));
+
+    wireFestiveSlide();
+    if (!festiveMode) {
+      restartFlyerTimer(totalSlides);
+    }
   }
 
   function setFlyerSlide(idx) {
@@ -135,10 +346,11 @@
     });
   }
 
-  function restartFlyerTimer() {
+  function restartFlyerTimer(totalSlides = el.flyerSlides.children.length) {
     clearInterval(flyerTimer);
+    if (festiveMode && state.flyerIndex === 0) return;
     flyerTimer = setInterval(() => {
-      setFlyerSlide((state.flyerIndex + 1) % flyers.length);
+      setFlyerSlide((state.flyerIndex + 1) % totalSlides);
     }, 5200);
   }
 

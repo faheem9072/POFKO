@@ -370,6 +370,472 @@ h4 {
   transform: rotate(8deg);
 }
 
+/* ---------------- FESTIVE HERO SLIDES (Christmas & New Year) ---------------- */
+.festive-slide {
+  position: relative;
+  min-width: 100%;
+  min-height: 460px;
+  padding: 36px 52px 54px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 24px;
+  color: #fff;
+  overflow: hidden;
+  text-align: center;
+}
+
+.festive-xmas {
+  background: radial-gradient(circle at 70% 25%, rgba(220, 38, 38, 0.28), transparent 55%),
+    linear-gradient(155deg, #2c0710 0%, #0f3322 55%, #071b12 100%);
+}
+
+.festive-ny {
+  background: radial-gradient(circle at 50% 20%, rgba(250, 204, 21, 0.16), transparent 55%),
+    linear-gradient(160deg, #050b1f 0%, #0d1f52 60%, #112a6b 100%);
+}
+
+/* Lightweight CSS Snowflakes */
+.snow-layer,
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10px) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(520px) translateX(18px);
+    opacity: 0.15;
+  }
+}
+
+.festive-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 980px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.festive-brand-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.festive-brand-row img {
+  height: 36px;
+  width: auto;
+}
+
+.festive-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fde047;
+}
+
+.festive-heading {
+  font-size: clamp(1.9rem, 4.2vw, 3.35rem);
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.festive-sub {
+  margin: 0 auto 18px;
+  max-width: 500px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.96rem;
+}
+
+/* 3D Gift Box */
+.gift-stage {
+  position: relative;
+  min-height: 295px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+}
+
+.gift-box-btn {
+  position: relative;
+  width: 176px;
+  height: 158px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  perspective: 800px;
+  animation: giftBob 2.4s ease-in-out infinite;
+}
+
+.gift-stage.is-unwrapped .gift-box-btn {
+  animation: none;
+}
+
+@keyframes giftBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-1.5deg);
+  }
+}
+
+.gift-lid {
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 192px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ef4444, #991b1b);
+  border: 2px solid rgba(255, 215, 0, 0.7);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+  z-index: 4;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+}
+
+.gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  transform: translateX(-50%);
+  background: #facc15;
+}
+
+.gift-bow {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 22px;
+}
+
+.gift-bow::before,
+.gift-bow::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 20px;
+  border: 5px solid #fde047;
+  border-radius: 50% 50% 0 50%;
+  top: 0;
+}
+
+.gift-bow::before {
+  left: 2px;
+  transform: rotate(18deg);
+}
+
+.gift-bow::after {
+  right: 2px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-18deg);
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 176px;
+  height: 118px;
+  border-radius: 10px 10px 14px 14px;
+  background: linear-gradient(155deg, #dc2626 0%, #7f1d1d 100%);
+  border: 2px solid rgba(255, 215, 0, 0.55);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+.gift-body::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #facc15, #ca8a04);
+}
+
+.gift-body::after {
+  content: "";
+  position: absolute;
+  top: 48%;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(90deg, #facc15, #eab308);
+}
+
+.gift-stage.is-unwrapped .gift-lid {
+  transform: translateY(-120px) translateX(22px) rotate(18deg);
+  opacity: 0;
+}
+
+.gift-tap-label {
+  margin-top: 14px;
+  display: inline-block;
+  background: #fde047;
+  color: #1c1208;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 7px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.25s ease;
+}
+
+.gift-stage.is-unwrapped .gift-tap-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Popping Packs & Chips/Confetti on Unwrap */
+.gift-pop-packs {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 290px;
+  height: 180px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.pop-pack {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 84px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translate(-50%, 30px) scale(0.3);
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+}
+
+.gift-stage.is-unwrapped .pop-pack {
+  opacity: 1;
+}
+
+.gift-stage.is-unwrapped .pp1 {
+  transform: translate(-138px, -36px) rotate(-18deg) scale(1);
+}
+.gift-stage.is-unwrapped .pp2 {
+  transform: translate(-68px, -68px) rotate(-6deg) scale(1.06);
+  z-index: 2;
+}
+.gift-stage.is-unwrapped .pp3 {
+  transform: translate(2px, -66px) rotate(7deg) scale(1.06);
+  z-index: 2;
+}
+.gift-stage.is-unwrapped .pp4 {
+  transform: translate(58px, -32px) rotate(18deg) scale(1);
+}
+
+.gift-burst-confetti {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.burst-piece {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50% 40% 55% 45%;
+  opacity: 0;
+  transform: translate(0, 0) scale(0.2);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.gift-stage.is-unwrapped .burst-piece {
+  opacity: 1;
+  transform: translate(var(--bx), var(--by)) rotate(var(--br)) scale(1);
+}
+
+.xmas-greeting {
+  display: none;
+}
+
+.festive-xmas.is-unwrapped .xmas-greeting {
+  display: block;
+  animation: fadePop 0.45s ease;
+}
+
+@keyframes fadePop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* New Year Countdown & Chip Fireworks */
+.ny-countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 22px;
+}
+
+.ny-unit {
+  min-width: 72px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+
+.ny-unit strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  color: #fde047;
+  line-height: 1;
+}
+
+.ny-unit span {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ny-packs-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.ny-packs-row img {
+  width: 118px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.4);
+}
+
+.ny-packs-row img:first-child {
+  transform: rotate(-7deg);
+}
+.ny-packs-row img:last-child {
+  transform: rotate(7deg);
+}
+
+.ny-fireworks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fw-cluster {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+}
+
+.fw-chip {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50% 45% 55% 40%;
+  background: #fde047;
+  animation: fwBurst 1.9s ease-out infinite;
+}
+
+.fw-chip.red {
+  background: #f43f5e;
+}
+.fw-chip.orange {
+  background: #fb923c;
+}
+
+@keyframes fwBurst {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--fx), var(--fy)) rotate(140deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 680px) {
+  .festive-slide {
+    min-height: 500px;
+    padding: 46px 84px 58px;
+    text-align: left;
+  }
+
+  .festive-inner {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .festive-brand-row,
+  .ny-countdown {
+    justify-content: flex-start;
+  }
+
+  .festive-sub {
+    margin-inline: 0;
+  }
+}
+
 .slider-arrow {
   position: absolute;
   top: 50%;
