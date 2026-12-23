@@ -1,681 +1,575 @@
 (() => {
-  const { flavours, brand } = window.POFAK_DATA;
-  const activeFlavours = flavours.filter((f) => !f.comingSoon);
-
-  const HOTSPOTS = [
-    {
-      label: "HOTSPOT 01 • BAKED CRAFT",
-      title: "Baked, Not Fried (مخبوز)",
-      body: "Every Pofak Dubai pack is precision oven-baked rather than deep-fried, delivering an airy, crisp texture without heavy oil.",
-      poster: "assets/posters/01-cheese-ball.jpg",
-    },
-    {
-      label: "HOTSPOT 02 • 6-FLAVOUR SERIES",
-      title: "Dubai-Style Global Seasonings",
-      body: "From classic Cheese Ball and Sweet Corn Balls to Korien Spicy Flame Edition, Tomato Sizzling, and Bold Tamarind.",
-      poster: "assets/posters/02-korien-spicy.jpg",
-    },
-    {
-      label: "HOTSPOT 03 • 100% VEGETARIAN",
-      title: "Quality Seal by Umaiboz Foods LLP",
-      body: "Crafted strictly with 100% Vegetarian ingredients and sealed in metallic pouches to preserve crunch from factory to shelf.",
-      poster: "assets/posters/03-sweet-corn-balls.jpg",
-    },
-  ];
-
-  const TESTIMONIALS = [
-    {
-      quote:
-        "At Umaiboz Foods LLP, we treat our distributors and retail partners as family. Our mission with Pofak Dubai is simple — deliver unmatched baked crunch, bold flavours, and unstoppable shelf appeal.",
-      author: "Umaiboz Foods LLP",
-      role: "Makers of Pofak Dubai • Partner Desk: +91 7012 966 955",
-    },
-    {
-      quote:
-        "From Korien Spicy Flame Edition to Golden Cheese Ball and Tangy Tamarind, every Pofak Dubai pouch is baked light and packed with high-rotation flavours customers come back for.",
-      author: "Pofak Dubai Brand Team",
-      role: "100% Vegetarian • Baked, Not Fried • Premium Quality",
-    },
-  ];
-
-  const TILTED_THEMES = [
-    { bg: "#22090f", text: "#ffcc00" },
-    { bg: "#ffcc00", text: "#1a1513" },
-    { bg: "#7e0b1d", text: "#ffffff" },
-  ];
+  const { company, logos, worlds, flyers, storyCards, products } = window.UMAIBOZ_DATA;
 
   const state = {
-    heroIndex: 0,
-    hotspotIndex: 0,
-    testimonialIndex: 0,
-    filter: "all",
-    search: "",
-    modalFlavourId: null,
-    modalView: "pack",
-    basket: loadBasket(),
+    flyerIndex: 0,
+    activeWorld: "imbo",
+    activeWorldPackId: worlds.imbo.defaultPackId,
+    activeMood: "spicy",
+    catFilter: "all",
   };
 
-  let heroTimer = null;
+  let flyerTimer = null;
 
   const el = {
-    heroSlideBg: document.getElementById("heroSlideBg"),
+    flyerShell: document.getElementById("flyerShell"),
+    flyerSlides: document.getElementById("flyerSlides"),
+    flyerDots: document.getElementById("flyerDots"),
+    flyerPrevBtn: document.getElementById("flyerPrevBtn"),
+    flyerNextBtn: document.getElementById("flyerNextBtn"),
+
+    worldToggleBtns: document.querySelectorAll("[data-world]"),
+    worldStage: document.getElementById("worldStage"),
+    worldLogoImg: document.getElementById("worldLogoImg"),
+    worldBadgeText: document.getElementById("worldBadgeText"),
+    worldHeadline: document.getElementById("worldHeadline"),
+    worldDesc: document.getElementById("worldDesc"),
+    worldPackPills: document.getElementById("worldPackPills"),
+    worldCtaBtn: document.getElementById("worldCtaBtn"),
+    world3dStage: document.getElementById("world3dStage"),
+    world3dCard: document.getElementById("world3dCard"),
+    worldPackImg: document.getElementById("worldPackImg"),
+    worldBackLogo: document.getElementById("worldBackLogo"),
+    worldBackTitle: document.getElementById("worldBackTitle"),
+    worldBackTag: document.getElementById("worldBackTag"),
+
+    flavourNamesTrack: document.getElementById("flavourNamesTrack"),
+    storyCollageFrames: document.getElementById("storyCollageFrames"),
+    storyCardsGrid: document.getElementById("storyCardsGrid"),
     clawHeldPackImg: document.getElementById("clawHeldPackImg"),
-    heroFlavourTag: document.getElementById("heroFlavourTag"),
-    heroTitle: document.getElementById("heroTitle"),
-    heroTagline: document.getElementById("heroTagline"),
-    heroDesc: document.getElementById("heroDesc"),
-    heroPackImg: document.getElementById("heroPackImg"),
-    heroCounter: document.getElementById("heroCounter"),
-    heroQuickTabs: document.getElementById("heroQuickTabs"),
-    heroPrevBtn: document.getElementById("heroPrevBtn"),
-    heroNextBtn: document.getElementById("heroNextBtn"),
-    heroPosterBtn: document.getElementById("heroPosterBtn"),
+    tiltedScrollRow: document.getElementById("tiltedScrollRow"),
+    tiltedPrevBtn: document.getElementById("tiltedPrevBtn"),
+    tiltedNextBtn: document.getElementById("tiltedNextBtn"),
 
-    tickerTrack: document.getElementById("tickerTrack"),
-    hotspotShowcaseImg: document.getElementById("hotspotShowcaseImg"),
-    hotspotCardLabel: document.getElementById("hotspotCardLabel"),
-    hotspotCardTitle: document.getElementById("hotspotCardTitle"),
-    hotspotCardBody: document.getElementById("hotspotCardBody"),
-    hotspotDots: document.querySelectorAll(".hotspot-dot"),
+    moodPills: document.getElementById("moodPills"),
+    moodResultsGrid: document.getElementById("moodResultsGrid"),
+    whyIconTrack: document.getElementById("whyIconTrack"),
 
-    tiltedCardsTrack: document.getElementById("tiltedCardsTrack"),
-    filterPills: document.querySelectorAll(".filter-pill"),
-    searchInput: document.getElementById("flavourSearchInput"),
-    openSearchBtn: document.getElementById("openSearchBtn"),
-    productsGrid: document.getElementById("productsGrid"),
+    catFilterBtns: document.querySelectorAll("[data-cat]"),
+    catalogueGrid: document.getElementById("catalogueGrid"),
 
-    slidingTextTrack: document.getElementById("slidingTextTrack"),
-    craftPreviewImg: document.getElementById("craftPreviewImg"),
-    craftStepPills: document.querySelectorAll(".craft-step-pill"),
-    explorePostersBtn: document.getElementById("explorePostersBtn"),
+    dealerForm: document.getElementById("dealerForm"),
+    dealerFeedback: document.getElementById("dealerFeedback"),
+    footerSocials: document.getElementById("footerSocials"),
 
-    testimonialQuote: document.getElementById("testimonialQuote"),
-    testimonialAuthor: document.getElementById("testimonialAuthor"),
-    testimonialRole: document.getElementById("testimonialRole"),
-    testiPrevBtn: document.getElementById("testiPrevBtn"),
-    testiNextBtn: document.getElementById("testiNextBtn"),
-
-    crispyGrid: document.getElementById("crispyGrid"),
-
-    partnerFlavourChecks: document.getElementById("partnerFlavourChecks"),
-    partnerForm: document.getElementById("partnerForm"),
-    formFeedback: document.getElementById("formFeedback"),
-
-    flavourModal: document.getElementById("flavourModal"),
+    productModal: document.getElementById("productModal"),
     closeModalBtn: document.getElementById("closeModalBtn"),
-    modalImage: document.getElementById("modalImage"),
-    modalBadge: document.getElementById("modalBadge"),
-    modalArabic: document.getElementById("modalArabic"),
+    modalMediaBg: document.getElementById("modalMediaBg"),
+    modalImg: document.getElementById("modalImg"),
+    modalBrandPill: document.getElementById("modalBrandPill"),
     modalTitle: document.getElementById("modalTitle"),
     modalTagline: document.getElementById("modalTagline"),
     modalDesc: document.getElementById("modalDesc"),
-    modalFormat: document.getElementById("modalFormat"),
-    modalAddBasketBtn: document.getElementById("modalAddBasketBtn"),
-    modalPartnerJumpBtn: document.getElementById("modalPartnerJumpBtn"),
-    viewTabs: document.querySelectorAll(".view-tab"),
-
-    advisoryModal: document.getElementById("advisoryModal"),
-    openAdvisoryBtn: document.getElementById("openAdvisoryBtn"),
-    closeAdvisoryBtn: document.getElementById("closeAdvisoryBtn"),
-
-    basketDrawer: document.getElementById("basketDrawer"),
-    openBasketBtn: document.getElementById("openBasketBtn"),
-    closeBasketBtn: document.getElementById("closeBasketBtn"),
-    basketCount: document.getElementById("basketCount"),
-    basketItems: document.getElementById("basketItems"),
-    proceedPartnerFormBtn: document.getElementById("proceedPartnerFormBtn"),
+    modalBrand: document.getElementById("modalBrand"),
+    modalCategory: document.getElementById("modalCategory"),
+    modalDealerBtn: document.getElementById("modalDealerBtn"),
 
     mobileMenuBtn: document.getElementById("mobileMenuBtn"),
     mobileNav: document.getElementById("mobileNav"),
   };
 
-  function loadBasket() {
-    try {
-      const saved = JSON.parse(localStorage.getItem("pofak_partner_basket") || "[]");
-      return Array.isArray(saved) ? saved : [];
-    } catch {
-      return [];
-    }
-  }
+  /* ---------------- 2. HERO SEASONAL FLYER SLIDER ---------------- */
+  function initFlyerSlider() {
+    el.flyerSlides.innerHTML = flyers
+      .map((f) => {
+        if (f.image) {
+          return `
+            <div class="flyer-slide image-only">
+              <a href="${f.ctaHref || "#catalogue"}">
+                <img src="${f.image}" alt="${f.title}" />
+              </a>
+            </div>
+          `;
+        }
+        return `
+          <div class="flyer-slide" style="background:${f.blockBg}">
+            <div class="flyer-copy">
+              <span class="flyer-badge" style="background:${f.badgeBg}">${f.season}</span>
+              <h2>${f.title}</h2>
+              <p>${f.subtitle}</p>
+              <a href="${f.ctaHref}" class="btn-pill flyer-cta-btn">${f.ctaText} &rarr;</a>
+            </div>
+            <div class="flyer-visuals">
+              <img src="${f.packA}" alt="${f.title}" class="flyer-pack-a" />
+              <img src="${f.packB}" alt="" class="flyer-pack-b" />
+            </div>
+          </div>
+        `;
+      })
+      .join("");
 
-  function saveBasket() {
-    try {
-      localStorage.setItem("pofak_partner_basket", JSON.stringify(state.basket));
-    } catch {
-      // Ignore storage errors
-    }
-  }
-
-  function toggleBasketItem(id) {
-    state.basket = state.basket.includes(id)
-      ? state.basket.filter((x) => x !== id)
-      : [...state.basket, id];
-    saveBasket();
-    syncBasketUI();
-  }
-
-  /* ---------------- 1. HERO SLIDESHOW ---------------- */
-  function initHero() {
-    el.heroQuickTabs.innerHTML = activeFlavours
+    el.flyerDots.innerHTML = flyers
       .map(
-        (f, i) =>
-          `<button type="button" class="hero-quick-tab ${i === 0 ? "active" : ""}" data-hero-idx="${i}">${f.shortLabel}</button>`
+        (_, i) =>
+          `<button type="button" class="slider-dot ${i === 0 ? "active" : ""}" data-flyer-idx="${i}" aria-label="Slide ${i + 1}"></button>`
       )
       .join("");
 
-    el.heroQuickTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-hero-idx]");
-      if (!btn) return;
-      setHeroSlide(Number(btn.dataset.heroIdx));
-      startHeroTimer();
+    el.flyerPrevBtn.addEventListener("click", () => {
+      setFlyerSlide((state.flyerIndex - 1 + flyers.length) % flyers.length);
+      restartFlyerTimer();
     });
 
-    el.heroPrevBtn.addEventListener("click", () => {
-      setHeroSlide((state.heroIndex - 1 + activeFlavours.length) % activeFlavours.length);
-      startHeroTimer();
+    el.flyerNextBtn.addEventListener("click", () => {
+      setFlyerSlide((state.flyerIndex + 1) % flyers.length);
+      restartFlyerTimer();
     });
 
-    el.heroNextBtn.addEventListener("click", () => {
-      setHeroSlide((state.heroIndex + 1) % activeFlavours.length);
-      startHeroTimer();
+    el.flyerDots.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-flyer-idx]");
+      if (!dot) return;
+      setFlyerSlide(Number(dot.dataset.flyerIdx));
+      restartFlyerTimer();
     });
 
-    el.heroPosterBtn.addEventListener("click", () => {
-      openModal(activeFlavours[state.heroIndex].id, "poster");
-    });
-
-    setHeroSlide(0);
-    startHeroTimer();
+    el.flyerShell.addEventListener("mouseenter", () => clearInterval(flyerTimer));
+    el.flyerShell.addEventListener("mouseleave", restartFlyerTimer);
+    restartFlyerTimer();
   }
 
-  function setHeroSlide(idx) {
-    state.heroIndex = idx;
-    const item = activeFlavours[idx];
-
-    el.heroFlavourTag.textContent = `${item.flavourLabel} • BAKED, NOT FRIED`;
-    el.heroTitle.textContent = item.name.toUpperCase();
-    el.heroTagline.textContent = item.tagline.replace(/\|/g, "•");
-    el.heroDesc.textContent = item.description;
-    el.heroCounter.textContent = `${idx + 1} of ${activeFlavours.length}`;
-
-    el.heroPackImg.style.opacity = "0.35";
-    setTimeout(() => {
-      el.heroPackImg.src = item.packImage;
-      el.heroPackImg.alt = `Pofak Dubai ${item.name}`;
-      el.heroPackImg.style.opacity = "1";
-    }, 100);
-
-    document.querySelectorAll(".hero-quick-tab").forEach((b, i) => {
-      b.classList.toggle("active", i === idx);
+  function setFlyerSlide(idx) {
+    state.flyerIndex = idx;
+    el.flyerSlides.style.transform = `translateX(-${idx * 100}%)`;
+    el.flyerDots.querySelectorAll(".slider-dot").forEach((d, i) => {
+      d.classList.toggle("active", i === idx);
     });
+  }
+
+  function restartFlyerTimer() {
+    clearInterval(flyerTimer);
+    flyerTimer = setInterval(() => {
+      setFlyerSlide((state.flyerIndex + 1) % flyers.length);
+    }, 5200);
+  }
+
+  /* ---------------- 3. BRAND SWITCH ("Two worlds, one crunch") + 3D PACKET ---------------- */
+  function initTwoWorlds() {
+    el.worldToggleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setWorld(btn.dataset.world);
+      });
+    });
+
+    el.worldPackPills.addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-world-pack]");
+      if (!pill) return;
+      setWorldPacket(pill.dataset.worldPack);
+    });
+
+    let rotY = -12;
+    let rotX = 4;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function applyTransform() {
+      el.world3dCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    }
+
+    function animate() {
+      if (!dragging) {
+        rotY += 0.32;
+        rotX += (4 - rotX) * 0.04;
+        applyTransform();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    el.world3dStage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      el.world3dStage.setPointerCapture(e.pointerId);
+    });
+
+    el.world3dStage.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      rotY += dx * 0.55;
+      rotX = Math.max(-24, Math.min(24, rotX - dy * 0.35));
+      lastX = e.clientX;
+      lastY = e.clientY;
+      applyTransform();
+    });
+
+    function releaseDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      if (el.world3dStage.hasPointerCapture(e.pointerId)) {
+        el.world3dStage.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    el.world3dStage.addEventListener("pointerup", releaseDrag);
+    el.world3dStage.addEventListener("pointercancel", releaseDrag);
+
+    setWorld("imbo");
+    requestAnimationFrame(animate);
+  }
+
+  function setWorld(worldKey) {
+    state.activeWorld = worldKey;
+    const w = worlds[worldKey];
+
+    el.worldToggleBtns.forEach((btn) => {
+      const isActive = btn.dataset.world === worldKey;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+
+    el.worldStage.className = `world-stage world-${worldKey}`;
+    el.worldLogoImg.src = w.logo;
+    el.worldLogoImg.alt = `${w.label} Logo`;
+    el.worldBadgeText.textContent = w.badge;
+    el.worldHeadline.textContent = w.headline;
+    el.worldDesc.textContent = w.description;
+    el.worldCtaBtn.textContent = `Explore ${w.label} →`;
+
+    const worldProducts = products.filter((p) => p.brand === worldKey);
+    el.worldPackPills.innerHTML = worldProducts
+      .map(
+        (p) =>
+          `<button type="button" class="world-pack-pill" data-world-pack="${p.id}">${p.name.replace("Imbo ", "")}</button>`
+      )
+      .join("");
+
+    setWorldPacket(w.defaultPackId);
+  }
+
+  function setWorldPacket(packId) {
+    const item = products.find((p) => p.id === packId);
+    if (!item) return;
+    state.activeWorldPackId = item.id;
+
+    el.worldPackImg.src = item.image;
+    el.worldPackImg.alt = `${item.brandLabel} ${item.name}`;
+    el.worldBackLogo.src = item.brand === "imbo" ? logos.imbo : logos.pofak;
+    el.worldBackTitle.textContent = item.name;
+    el.worldBackTag.textContent = item.tagline;
+
+    el.worldPackPills.querySelectorAll(".world-pack-pill").forEach((pill) => {
+      pill.classList.toggle("active", pill.dataset.worldPack === item.id);
+    });
+  }
+
+  /* ---------------- 4. MOVING STRIP OF FLAVOUR NAMES ---------------- */
+  function renderFlavourNames() {
+    const html = products
+      .map((p) => `<div class="flavour-name-item"><span></span>${p.name}</div>`)
+      .join("");
+    el.flavourNamesTrack.innerHTML = html + html;
+  }
+
+  /* ---------------- 5. STORY CARDS (Tap framed image OR card to open) ---------------- */
+  function openStoryCard(index) {
+    const cards = el.storyCardsGrid.querySelectorAll(".story-card");
+    const frames = el.storyCollageFrames ? el.storyCollageFrames.querySelectorAll(".story-frame") : [];
+    cards.forEach((c, i) => {
+      const active = i === index;
+      c.classList.toggle("is-open", active);
+      c.setAttribute("aria-expanded", String(active));
+    });
+    frames.forEach((f, i) => f.classList.toggle("is-active", i === index));
+  }
+
+  function renderStoryCards() {
+    el.storyCardsGrid.innerHTML = storyCards
+      .map(
+        (c, i) => `
+        <button type="button" class="story-card ${i === 0 ? "is-open" : ""}" data-story-card="${i}" aria-expanded="${i === 0}">
+          <div class="story-card-top">
+            <span class="story-step-badge" style="background:${c.accent}">${c.step}</span>
+            <div class="story-title-group">
+              <h3>${c.title}</h3>
+              <p>${c.summary}</p>
+            </div>
+            <span class="story-plus" aria-hidden="true">+</span>
+          </div>
+          <div class="story-detail">${c.detail}</div>
+        </button>
+      `
+      )
+      .join("");
+
+    el.storyCardsGrid.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-story-card]");
+      if (!card) return;
+      openStoryCard(Number(card.dataset.storyCard));
+    });
+
+    if (el.storyCollageFrames) {
+      el.storyCollageFrames.addEventListener("click", (e) => {
+        const frame = e.target.closest("[data-story-idx]");
+        if (!frame) return;
+        openStoryCard(Number(frame.dataset.storyIdx));
+      });
+    }
   }
 
   function initClawPackCycle() {
     if (!el.clawHeldPackImg) return;
-    let clawIdx = 0;
+    let idx = 0;
     setInterval(() => {
-      clawIdx = (clawIdx + 1) % activeFlavours.length;
-      el.clawHeldPackImg.src = activeFlavours[clawIdx].packImage;
-      el.clawHeldPackImg.alt = `Pofak Dubai ${activeFlavours[clawIdx].name}`;
-    }, 5400);
+      idx = (idx + 1) % products.length;
+      el.clawHeldPackImg.src = products[idx].image;
+      el.clawHeldPackImg.alt = products[idx].name;
+    }, 5200);
   }
 
-  function startHeroTimer() {
-    clearInterval(heroTimer);
-    heroTimer = setInterval(() => {
-      setHeroSlide((state.heroIndex + 1) % activeFlavours.length);
-    }, 5500);
-  }
-
-  /* ---------------- 2. YELLOW TICKER MARQUEE ---------------- */
-  function renderTickerMarquee() {
-    const items = [
-      { title: "POFAK DUBAI", badge: "بوفاك" },
-      { title: "BAKED, NOT FRIED", badge: "مخبوز" },
-      { title: "100% VEGETARIAN", badge: "VEG" },
-      { title: "UMAIBOZ FOODS LLP", badge: "PARTNER" },
-      { title: "CHEESE BALL • KORIEN SPICY", badge: "6 FLAVOURS" },
-      { title: "SWEET CORN • TOMATO • TAMARIND", badge: "DUBAI STYLE" },
-    ];
-    const html = items
+  /* ---------------- 6. TILTED SWIPEABLE FLAVOURS (~12 CARDS) ---------------- */
+  function renderTiltedFlavours() {
+    const realCards = products
       .map(
-        (it) =>
-          `<div class="marquee-item"><span>${it.title}</span><span class="marquee-badge">${it.badge}</span></div>`
+        (p) => `
+        <button type="button" class="tilted-card" style="background:${p.accent}" data-open-modal="${p.id}">
+          <img src="${p.image}" alt="${p.brandLabel} ${p.name}" loading="lazy" />
+          <h3>${p.name}</h3>
+          <span>${p.brandLabel}</span>
+        </button>
+      `
       )
       .join("");
-    el.tickerTrack.innerHTML = html + html;
+
+    const placeholder12 = `
+      <div class="tilted-card tilted-placeholder" aria-label="Flavour 12 Placeholder">
+        <div class="tilted-placeholder-box">
+          <div>
+            <img src="${logos.umaiboz}" alt="Umaiboz" />
+            <strong>Flavour #12</strong>
+            <span>[Upcoming Flavour Placeholder]</span>
+          </div>
+        </div>
+        <h3>Coming Soon</h3>
+        <span>Umaiboz Lineup</span>
+      </div>
+    `;
+
+    el.tiltedScrollRow.innerHTML = realCards + placeholder12;
+
+    el.tiltedPrevBtn.addEventListener("click", () => {
+      el.tiltedScrollRow.scrollBy({ left: -280, behavior: "smooth" });
+    });
+    el.tiltedNextBtn.addEventListener("click", () => {
+      el.tiltedScrollRow.scrollBy({ left: 280, behavior: "smooth" });
+    });
   }
 
-  /* ---------------- 3. INTERACTIVE HOTSPOTS ---------------- */
-  function setHotspot(idx) {
-    state.hotspotIndex = idx;
-    const h = HOTSPOTS[idx];
-    el.hotspotCardLabel.textContent = h.label;
-    el.hotspotCardTitle.textContent = h.title;
-    el.hotspotCardBody.textContent = h.body;
-    el.hotspotShowcaseImg.src = h.poster;
-    el.hotspotDots.forEach((dot, i) => dot.classList.toggle("active", i === idx));
+  /* ---------------- 7. MOOD FLAVOUR PICKER ---------------- */
+  function initMoodPicker() {
+    el.moodPills.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mood]");
+      if (!btn) return;
+      state.activeMood = btn.dataset.mood;
+      el.moodPills.querySelectorAll(".mood-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mood === state.activeMood);
+      });
+      renderMoodResults();
+    });
+    renderMoodResults();
   }
 
-  /* ---------------- 4. TILTED COLOR CARDS (#cards) ---------------- */
-  function renderTiltedCards() {
-    const cards = [
-      {
-        id: "all",
-        name: "Shop All",
-        front: "assets/packs/01-cheese-ball-pack.jpg",
-        back: "assets/posters/01-cheese-ball.jpg",
-        theme: TILTED_THEMES[0],
-      },
-      ...activeFlavours.map((f, i) => ({
-        id: f.id,
-        name: f.name,
-        front: f.packImage,
-        back: f.posterImage,
-        theme: TILTED_THEMES[(i + 1) % TILTED_THEMES.length],
-      })),
-    ];
-
-    el.tiltedCardsTrack.innerHTML = cards
+  function renderMoodResults() {
+    const matches = products.filter((p) => p.moods.includes(state.activeMood));
+    el.moodResultsGrid.innerHTML = matches
       .map(
-        (c) => `
-        <button type="button" class="tilted-card" style="background-color:${c.theme.bg}" data-tilted-id="${c.id}">
-          <div class="back-image">
-            <img src="${c.back}" alt="${c.name} Poster" loading="lazy" />
-          </div>
-          <div class="front-image">
-            <img src="${c.front}" alt="${c.name} Pack" loading="lazy" />
-          </div>
-          <div class="tilted-card-label" style="color:${c.theme.text}">
-            <span>${c.name}</span>
-            <span>&rarr;</span>
-          </div>
+        (p) => `
+        <button type="button" class="mood-card" data-open-modal="${p.id}">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <strong>${p.name}</strong>
+          <span>${p.brandLabel}</span>
         </button>
       `
       )
       .join("");
   }
 
-  /* ---------------- 5. SHOP ALL FILTER GRID ---------------- */
-  function renderProductsGrid() {
-    const q = state.search.trim().toLowerCase();
-    const list = flavours.filter((f) => {
-      const okFilter =
-        state.filter === "all" || f.category === state.filter || f.tags.includes(state.filter);
-      const okQuery =
-        !q ||
-        f.name.toLowerCase().includes(q) ||
-        f.tagline.toLowerCase().includes(q) ||
-        f.description.toLowerCase().includes(q);
-      return okFilter && okQuery;
-    });
-
-    if (!list.length) {
-      el.productsGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:30px;">No flavours match your search.</p>`;
-      return;
-    }
-
-    el.productsGrid.innerHTML = list
-      .map((item) => {
-        const inBasket = state.basket.includes(item.id);
-        if (item.comingSoon) {
-          return `
-            <article class="shop-card">
-              <div class="shop-card-img-wrap" style="background:${item.cardTint}">
-                <span class="shop-badge">${item.flavourLabel}</span>
-                <span class="shop-veg">100% VEG</span>
-                <div class="teaser-card-box">
-                  <div>
-                    <strong>5</strong>
-                    <span>FLAVOUR 5 OF 6<br />LAUNCHING SOON</span>
-                  </div>
-                </div>
-              </div>
-              <h3>${item.name}</h3>
-              <div class="shop-card-sub">${item.tagline}</div>
-              <p>${item.description}</p>
-              <div class="shop-card-actions">
-                <a href="#contact-us" class="btn-small" style="text-align:center;">Reserve Stock</a>
-              </div>
-            </article>
-          `;
-        }
-
-        return `
-          <article class="shop-card">
-            <div class="shop-card-img-wrap" style="background:${item.cardTint}">
-              <span class="shop-badge">${item.flavourLabel}</span>
-              <span class="shop-veg">100% VEG &bull; BAKED</span>
-              <img src="${item.packImage}" alt="Pofak Dubai ${item.name}" loading="lazy" />
-            </div>
-            <h3>${item.name}</h3>
-            <div class="shop-card-sub">${item.tagline}</div>
-            <p>${item.description}</p>
-            <div class="shop-card-actions">
-              <button type="button" class="btn-small" data-open-modal="${item.id}">View Poster</button>
-              <button type="button" class="btn-small ${inBasket ? "btn-small-added" : "btn-small-fill"}" data-toggle-basket="${item.id}">
-                ${inBasket ? "✓ Added" : "+ Basket"}
-              </button>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  /* ---------------- 6. SLIDING TEXT STRIP ---------------- */
-  function renderSlidingText() {
-    const attributes = [
-      { icon: "01", text: "Bold<br/>seasonings" },
-      { icon: "02", text: "Baked,<br/>not fried" },
-      { icon: "03", text: "Strong<br/>crunch" },
-      { icon: "04", text: "100%<br/>vegetarian" },
-      { icon: "05", text: "Premium<br/>quality" },
-      { icon: "06", text: "Dubai<br/>style" },
+  /* ---------------- 8. WHY US MOVING ICON STRIP ---------------- */
+  function renderWhyUsStrip() {
+    const items = [
+      {
+        title: "Strong<br/>Crunch",
+        bg: "#FFF3C4",
+        svg: `<svg viewBox="0 0 40 40" fill="none"><path d="M8 22c0-7 5-12 12-12l-2 9 7 3-5 8c-6 0-12-3-12-8Z" fill="#F2B705"/><path d="M25 12c4 2 7 6 7 10 0 5-3 8-8 9l3-7-5-3 3-9Z" fill="#D61A2B"/></svg>`,
+      },
+      {
+        title: "Bold<br/>Flavour",
+        bg: "#FFE4E6",
+        svg: `<svg viewBox="0 0 40 40" fill="none"><path d="M20 7c3 5 8 8 8 15a8 8 0 1 1-16 0c0-4 2-8 5-10 0 2 2 4 3 4-1-3 0-5 0-9Z" fill="#D61A2B"/><circle cx="20" cy="24" r="3" fill="#FFCC00"/></svg>`,
+      },
+      {
+        title: "Pure<br/>Quality",
+        bg: "#DCFCE7",
+        svg: `<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" fill="#0DB14B"/><path d="M14 20l4 4 8-8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      },
+      {
+        title: "Honest<br/>Value",
+        bg: "#FFEDD5",
+        svg: `<svg viewBox="0 0 40 40" fill="none"><rect x="11" y="8" width="18" height="24" rx="4" fill="#F59E0B"/><path d="M14 17h12v6H14z" fill="#9E0B1A"/></svg>`,
+      },
+      {
+        title: "100%<br/>Vegetarian",
+        bg: "#F3E8FF",
+        svg: `<svg viewBox="0 0 40 40" fill="none"><rect x="9" y="9" width="22" height="22" rx="4" stroke="#0DB14B" stroke-width="3" fill="#fff"/><circle cx="20" cy="20" r="6" fill="#0DB14B"/></svg>`,
+      },
     ];
-    const html = attributes
+
+    const html = items
       .map(
-        (a) => `
-        <div class="sliding-item-chip">
-          <span class="sliding-icon">${a.icon}</span>
-          <strong>${a.text}</strong>
+        (it) => `
+        <div class="why-item">
+          <div class="why-circle" style="background:${it.bg}">${it.svg}</div>
+          <strong>${it.title}</strong>
         </div>
       `
       )
       .join("");
-    el.slidingTextTrack.innerHTML = html + html;
+    el.whyIconTrack.innerHTML = html + html;
   }
 
-  /* ---------------- 7. TESTIMONIALS ---------------- */
-  function renderTestimonial() {
-    const t = TESTIMONIALS[state.testimonialIndex];
-    el.testimonialQuote.textContent = t.quote;
-    el.testimonialAuthor.textContent = t.author;
-    el.testimonialRole.textContent = t.role;
+  /* ---------------- 9. CATALOGUE WITH ALL / IMBO / POFAK FILTERS ---------------- */
+  function initCatalogue() {
+    el.catFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        el.catFilterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.catFilter = btn.dataset.cat;
+        renderCatalogue();
+      });
+    });
+    renderCatalogue();
   }
 
-  /* ---------------- 8. CRISPY STORIES GALLERY ---------------- */
-  function renderCrispyStories() {
-    el.crispyGrid.innerHTML = activeFlavours
+  function renderCatalogue() {
+    const list =
+      state.catFilter === "all"
+        ? products
+        : products.filter((p) => p.brand === state.catFilter);
+
+    el.catalogueGrid.innerHTML = list
       .map(
-        (f) => `
-        <article class="crispy-card">
-          <div class="crispy-img-wrap">
-            <span class="article-tag">${f.flavourLabel}</span>
-            <img src="${f.posterImage}" alt="${f.name} Poster" loading="lazy" />
+        (p) => `
+        <article class="cat-card">
+          <div class="cat-stage" style="background:${p.tint}">
+            <span class="cat-chip" style="background:${p.accent}">${p.brandLabel}</span>
+            <img src="${p.image}" alt="${p.brandLabel} ${p.name}" loading="lazy" />
           </div>
-          <div class="crispy-body">
-            <div class="crispy-meta">${f.categoryLabel} &bull; Baked Not Fried</div>
-            <h3>${f.name} — ${f.tagline}</h3>
-            <button type="button" class="crispy-link" data-open-poster="${f.id}">View Poster &rarr;</button>
-          </div>
+          <h3>${p.name}</h3>
+          <div class="cat-tag" style="color:${p.accent}">${p.tagline}</div>
+          <p>${p.description}</p>
+          <button type="button" class="btn-pill cat-view-btn" data-open-modal="${p.id}">
+            Quick View
+          </button>
         </article>
       `
       )
       .join("");
   }
 
-  /* ---------------- MODAL & DRAWER ---------------- */
-  function openModal(id, view = "pack") {
-    const item = activeFlavours.find((f) => f.id === id);
-    if (!item) return;
-
-    state.modalFlavourId = id;
-    state.modalView = view;
-
-    el.modalBadge.textContent = item.flavourLabel;
-    el.modalArabic.textContent = item.arabicSub;
-    el.modalTitle.textContent = item.name;
-    el.modalTagline.textContent = item.tagline;
-    el.modalDesc.textContent = item.description;
-    el.modalFormat.textContent = item.categoryLabel;
-
-    updateModalImage();
-    updateModalBtn();
-
-    el.flavourModal.hidden = false;
-    el.flavourModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-
-  function updateModalImage() {
-    const item = activeFlavours.find((f) => f.id === state.modalFlavourId);
-    if (!item) return;
-    el.modalImage.src = state.modalView === "poster" ? item.posterImage : item.packImage;
-    el.modalImage.alt = `${item.name} ${state.modalView}`;
-    el.viewTabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.view === state.modalView));
-  }
-
-  function updateModalBtn() {
-    if (!state.modalFlavourId) return;
-    const inBasket = state.basket.includes(state.modalFlavourId);
-    el.modalAddBasketBtn.querySelector("span").textContent = inBasket
-      ? "✓ Added to Basket (Remove)"
-      : "+ Add to Partner Basket";
-  }
-
-  function closeModal() {
-    el.flavourModal.hidden = true;
-    el.flavourModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  function syncBasketUI() {
-    el.basketCount.textContent = String(state.basket.length);
-
-    if (!state.basket.length) {
-      el.basketItems.innerHTML = `<p style="text-align:center;color:var(--ink-soft);padding:24px 0;">Your Partner Basket is empty. Add flavours from the lineup.</p>`;
-    } else {
-      el.basketItems.innerHTML = state.basket
-        .map((id) => {
-          const item = activeFlavours.find((f) => f.id === id);
-          if (!item) return "";
-          return `
-            <div class="basket-item">
-              <img src="${item.packImage}" alt="${item.name}" />
-              <div class="basket-item-info">
-                <strong>${item.name}</strong>
-                <span>${item.flavourLabel}</span>
-              </div>
-              <button type="button" class="remove-btn" data-remove-basket="${item.id}">&times;</button>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    el.partnerFlavourChecks.innerHTML = activeFlavours
-      .map(
-        (f) => `
-        <label class="check-chip">
-          <input type="checkbox" value="${f.id}" ${state.basket.includes(f.id) ? "checked" : ""} />
-          <span>${f.name}</span>
-        </label>
-      `
-      )
-      .join("");
-
-    renderProductsGrid();
-    updateModalBtn();
-  }
-
-  function handlePartnerSubmit(e) {
+  /* ---------------- 10. DEALER FORM ---------------- */
+  function handleDealerSubmit(e) {
     e.preventDefault();
-    const name = document.getElementById("partnerName").value.trim();
-    const business = document.getElementById("businessName").value.trim();
-    const phone = document.getElementById("partnerPhone").value.trim();
-    const city = document.getElementById("partnerCity").value.trim();
-    const type = document.getElementById("partnerType").value;
+    const name = document.getElementById("dealerName").value.trim();
+    const firm = document.getElementById("dealerFirm").value.trim();
+    const phone = document.getElementById("dealerPhone").value.trim();
+    const city = document.getElementById("dealerCity").value.trim();
+    const brand = document.getElementById("dealerBrand").value;
+    const type = document.getElementById("dealerType").value;
+    const notes = document.getElementById("dealerNotes").value.trim();
 
-    if (!name || !business || !phone || !city) {
-      el.formFeedback.hidden = false;
-      el.formFeedback.className = "form-feedback error";
-      el.formFeedback.textContent = "Please fill in your name, firm/store name, mobile, and city.";
+    if (!name || !firm || !phone || !city) {
+      el.dealerFeedback.hidden = false;
+      el.dealerFeedback.className = "form-feedback error";
+      el.dealerFeedback.textContent = "Please fill in your name, business name, phone, and city.";
       return;
     }
 
-    const selectedIds = Array.from(
-      el.partnerFlavourChecks.querySelectorAll('input[type="checkbox"]:checked')
-    ).map((c) => c.value);
-
-    const selectedNames = selectedIds
-      .map((id) => activeFlavours.find((f) => f.id === id)?.name)
-      .filter(Boolean);
-
-    const flavourText = selectedNames.length ? selectedNames.join(", ") : "Full 6-Flavour Range";
     const msg = [
-      "Hello Umaiboz Foods LLP (Pofak Dubai Partner Desk),",
+      "Hello UMAIBOZ FOODS LLP (Dealer Enquiry),",
       `Name: ${name}`,
-      `Firm/Store: ${business}`,
+      `Business: ${firm}`,
       `Phone: ${phone}`,
       `City/State: ${city}`,
-      `Partnership: ${type}`,
-      `Flavours: ${flavourText}`,
-    ].join("\n");
+      `Interest: ${brand}`,
+      `Role: ${type}`,
+      notes ? `Message: ${notes}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
 
-    const waUrl = `https://wa.me/${brand.phoneDigits}?text=${encodeURIComponent(msg)}`;
-    el.formFeedback.hidden = false;
-    el.formFeedback.className = "form-feedback";
-    el.formFeedback.innerHTML = `Inquiry ready! <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:800;">Open WhatsApp (+91 7012 966 955) &rarr;</a>`;
+    const waUrl = `https://wa.me/${company.phoneDigits}?text=${encodeURIComponent(msg)}`;
+    el.dealerFeedback.hidden = false;
+    el.dealerFeedback.className = "form-feedback";
+    el.dealerFeedback.innerHTML = `Enquiry ready! <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Open WhatsApp (${company.phoneDisplay}) &rarr;</a>`;
     window.open(waUrl, "_blank", "noopener,noreferrer");
   }
 
+  /* ---------------- MODAL, SOCIALS, SCROLL BURST, MOBILE NAV ---------------- */
+  function openModal(id) {
+    const item = products.find((p) => p.id === id);
+    if (!item) return;
+
+    el.modalMediaBg.style.background = item.tint;
+    el.modalImg.src = item.image;
+    el.modalImg.alt = `${item.brandLabel} ${item.name}`;
+    el.modalBrandPill.textContent = item.brandLabel;
+    el.modalTitle.textContent = item.name;
+    el.modalTagline.textContent = item.tagline;
+    el.modalTagline.style.color = item.accent;
+    el.modalDesc.textContent = item.description;
+    el.modalBrand.textContent = item.brandLabel;
+    el.modalCategory.textContent = item.category;
+
+    el.productModal.hidden = false;
+    el.productModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    el.productModal.hidden = true;
+    el.productModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function renderFooterSocials() {
+    el.footerSocials.innerHTML = company.socials
+      .map((s) => `<li><a href="${s.href}">${s.label} <small>${s.note}</small></a></li>`)
+      .join("");
+  }
+
+  function initScrollBursts() {
+    const nodes = document.querySelectorAll(".burst-on-scroll");
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach((n) => n.classList.add("is-visible"));
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    nodes.forEach((n) => obs.observe(n));
+  }
+
   function bindEvents() {
-    el.hotspotDots.forEach((dot) => {
-      dot.addEventListener("click", () => setHotspot(Number(dot.dataset.hotspot)));
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open-modal]");
+      if (trigger) openModal(trigger.dataset.openModal);
     });
 
-    el.tiltedCardsTrack.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-tilted-id]");
-      if (!card) return;
-      const id = card.dataset.tiltedId;
-      if (id === "all") {
-        document.getElementById("shop-grid").scrollIntoView({ behavior: "smooth" });
-      } else {
-        openModal(id, "pack");
-      }
-    });
-
-    el.filterPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        el.filterPills.forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        state.filter = pill.dataset.filter;
-        renderProductsGrid();
-      });
-    });
-
-    el.searchInput.addEventListener("input", (e) => {
-      state.search = e.target.value;
-      renderProductsGrid();
-    });
-
-    el.openSearchBtn.addEventListener("click", () => {
-      document.getElementById("shop-grid").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => el.searchInput.focus(), 400);
-    });
-
-    el.productsGrid.addEventListener("click", (e) => {
-      const modalBtn = e.target.closest("[data-open-modal]");
-      if (modalBtn) return openModal(modalBtn.dataset.openModal, "pack");
-      const basketBtn = e.target.closest("[data-toggle-basket]");
-      if (basketBtn) return toggleBasketItem(basketBtn.dataset.toggleBasket);
-    });
-
-    el.craftStepPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        el.craftStepPills.forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        el.craftPreviewImg.src = `assets/posters/${pill.dataset.craftPoster}.jpg`;
-      });
-    });
-
-    el.explorePostersBtn.addEventListener("click", () => {
-      openModal(activeFlavours[0].id, "poster");
-    });
-
-    el.testiPrevBtn.addEventListener("click", () => {
-      state.testimonialIndex = (state.testimonialIndex - 1 + TESTIMONIALS.length) % TESTIMONIALS.length;
-      renderTestimonial();
-    });
-
-    el.testiNextBtn.addEventListener("click", () => {
-      state.testimonialIndex = (state.testimonialIndex + 1) % TESTIMONIALS.length;
-      renderTestimonial();
-    });
-
-    el.crispyGrid.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-open-poster]");
-      if (btn) openModal(btn.dataset.openPoster, "poster");
-    });
-
-    el.viewTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        state.modalView = tab.dataset.view;
-        updateModalImage();
-      });
-    });
-
-    el.modalAddBasketBtn.addEventListener("click", () => {
-      if (state.modalFlavourId) toggleBasketItem(state.modalFlavourId);
-    });
-
-    el.modalPartnerJumpBtn.addEventListener("click", closeModal);
     el.closeModalBtn.addEventListener("click", closeModal);
-    el.flavourModal.addEventListener("click", (e) => {
-      if (e.target === el.flavourModal) closeModal();
+    el.modalDealerBtn.addEventListener("click", closeModal);
+    el.productModal.addEventListener("click", (e) => {
+      if (e.target === el.productModal) closeModal();
     });
 
-    el.openAdvisoryBtn.addEventListener("click", () => {
-      el.advisoryModal.hidden = false;
-      el.advisoryModal.setAttribute("aria-hidden", "false");
-    });
-
-    el.closeAdvisoryBtn.addEventListener("click", () => {
-      el.advisoryModal.hidden = true;
-      el.advisoryModal.setAttribute("aria-hidden", "true");
-    });
-
-    el.advisoryModal.addEventListener("click", (e) => {
-      if (e.target === el.advisoryModal) {
-        el.advisoryModal.hidden = true;
-        el.advisoryModal.setAttribute("aria-hidden", "true");
-      }
-    });
-
-    el.openBasketBtn.addEventListener("click", () => {
-      el.basketDrawer.hidden = false;
-      el.basketDrawer.setAttribute("aria-hidden", "false");
-    });
-
-    el.closeBasketBtn.addEventListener("click", () => {
-      el.basketDrawer.hidden = true;
-      el.basketDrawer.setAttribute("aria-hidden", "true");
-    });
-
-    el.proceedPartnerFormBtn.addEventListener("click", () => {
-      el.basketDrawer.hidden = true;
-      el.basketDrawer.setAttribute("aria-hidden", "true");
-    });
-
-    el.basketDrawer.addEventListener("click", (e) => {
-      if (e.target === el.basketDrawer) {
-        el.basketDrawer.hidden = true;
-        el.basketDrawer.setAttribute("aria-hidden", "true");
-      }
-    });
-
-    el.basketItems.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-remove-basket]");
-      if (btn) toggleBasketItem(btn.dataset.removeBasket);
-    });
-
-    el.partnerFlavourChecks.addEventListener("change", (e) => {
-      const cb = e.target.closest('input[type="checkbox"]');
-      if (cb) toggleBasketItem(cb.value);
-    });
-
-    el.partnerForm.addEventListener("submit", handlePartnerSubmit);
+    el.dealerForm.addEventListener("submit", handleDealerSubmit);
 
     el.mobileMenuBtn.addEventListener("click", () => {
       const open = el.mobileNav.hidden;
@@ -691,25 +585,23 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeModal();
-        el.advisoryModal.hidden = true;
-        el.basketDrawer.hidden = true;
-      }
+      if (e.key === "Escape" && !el.productModal.hidden) closeModal();
     });
   }
 
   function init() {
     document.getElementById("currentYear").textContent = String(new Date().getFullYear());
-    initHero();
+    initFlyerSlider();
+    initTwoWorlds();
+    renderFlavourNames();
+    renderStoryCards();
+    renderTiltedFlavours();
+    initMoodPicker();
+    renderWhyUsStrip();
+    initCatalogue();
     initClawPackCycle();
-    renderTickerMarquee();
-    setHotspot(0);
-    renderTiltedCards();
-    renderSlidingText();
-    renderTestimonial();
-    renderCrispyStories();
-    syncBasketUI();
+    renderFooterSocials();
+    initScrollBursts();
     bindEvents();
   }
 

@@ -1,14 +1,18 @@
-# POFAK DUBAI — Official Brand Website
+# Umaibos Foods LLP — Imbo & Puffka Dubai
 
-Official web showcase for **POFAK DUBAI** (**بوفاك**) by **Umaiboz Foods LLP** — *Premium Snacks Dubai Style • Baked, Not Fried • 100% Vegetarian*.
+House-of-Brands website for **Umaibos Foods LLP**, showcasing two distinct snack sub-brands:
+- **Imbo**: Crunchy ₹5/- street & fun snacks (`Imbo Rings`, `Imbo Mandhi`, `Imbo Yummy Pasta`, `Imbo Katori Fried Chips`, `Imbo Pani Puri`).
+- **Puffka Dubai**: Baked, Not Fried Dubai-style corn balls & corn curls (`Cream Onion`, `Sweet Corn Balls`, `Cheese Ball`, `Tamarind Corn Balls`, `Tomato Sizzling`, `Korien Spicy`).
 
-## Highlights
-- **Interactive Hero Slideshow** showcasing the Pofak Dubai baked snack series (`Cheese Ball`, `Korien Spicy`, `Sweet Corn Balls`, `Tomato Sizzling`, `Tamarind Corn Balls`).
-- **Tilted Bestseller Showcase & Filterable Shop Grid** with pack & full campaign poster quick-view modal.
-- **Animated Claw Crane Partner Banner** (`Become our partner`) and **Partner Inquiry Basket** synced with WhatsApp dispatch (`+91 7012 966 955`).
+## Features
+- Bright off-white / rosy-white food-brand design
+- Split Two-Brand Hero with interactive 3D rotating & draggable packets
+- Changeable Seasonal / Promotional Flyer Slider (`window.UMAIBOS_DATA.flyers` in `js/data.js`)
+- Horizontally scrolling Flavours Strip (pauses on hover/touch)
+- Separate Imbo & Puffka Dubai catalogues with brand logo filter buttons
+- Animated Claw Crane dealer card, About/Vision/Mission, Interactive Hotspots, Dealer Sample Basket, and WhatsApp Dealer Enquiry (`+91 7012 966 955`)
 
 ## Local Preview
-Open `index.html` directly or run:
 ```bash
 python -m http.server 8080
 ```
