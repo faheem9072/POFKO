@@ -13,7 +13,7 @@ window.UMAIBOZ_DATA = {
     phoneDisplay: "+91 7012 966 955",
     phoneDigits: "917012966955",
     email: "contact@umaibozfoods.com [Placeholder]",
-    address: "UMAIBOZ FOODS LLP, [Street / Industrial Area Placeholder], [City, State, PIN]",
+    address: "UMAIBOZ FOODS LLP, KSIDC Industrial Growth Centre, Valiya Velicham, Koothuparamba, Kannur, Kerala 670643",
     socials: [
       { label: "Instagram", href: "#contact", note: "[Add URL]" },
       { label: "Facebook", href: "#contact", note: "[Add URL]" },
