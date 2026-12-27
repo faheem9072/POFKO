@@ -119,23 +119,31 @@
             </div>
 
             <div class="world-3d-col">
-              <div class="pack-3d-stage" id="world3dStage" title="Drag or touch to turn packet in 3D">
-                <div class="pack-3d-card" id="world3dCard">
-                  <div class="pack-face pack-front">
-                    <img src="assets/imbo/imbo-rings.jpg" alt="Imbo Rings" id="worldPackImg" />
-                    <div class="pack-sheen"></div>
-                  </div>
-                  <div class="pack-face pack-back">
-                    <div class="pack-back-info">
-                      <img src="assets/logos/imbo-logo.png" alt="Brand" id="worldBackLogo" />
-                      <strong id="worldBackTitle">Imbo Rings</strong>
-                      <span id="worldBackTag">100% Vegetarian</span>
-                      <small>UMAIBOZ FOODS LLP</small>
+              <div class="flavour-stage" id="world3dStage">
+                <div class="stage-glow" id="stageGlow" aria-hidden="true"></div>
+
+                <!-- 7 depth-layered chips/rings (back slightly blurred, front crisp) -->
+                <div class="stage-depth-chips" id="stageDepthChips" aria-hidden="true">
+                  <span class="depth-chip dc-1 is-back"></span>
+                  <span class="depth-chip dc-2 is-back"></span>
+                  <span class="depth-chip dc-3 is-back"></span>
+                  <span class="depth-chip dc-4 is-mid"></span>
+                  <span class="depth-chip dc-5 is-mid"></span>
+                  <span class="depth-chip dc-6 is-front"></span>
+                  <span class="depth-chip dc-7 is-front"></span>
+                </div>
+
+                <div class="stage-tilt-wrap" id="stageTiltWrap">
+                  <div class="stage-float-wrap">
+                    <div class="stage-packet-shell" id="stagePacketShell">
+                      <img src="assets/packs-png/imbo-rings.png" alt="Imbo Rings" id="worldPackImg" class="stage-packet-img" />
+                      <span class="pack-light-sweep" aria-hidden="true"></span>
                     </div>
                   </div>
                 </div>
-                <div class="pack-floor-shadow" aria-hidden="true"></div>
-                <span class="drag-hint">↻ Drag packet to rotate in 3D</span>
+
+                <div class="stage-podium" aria-hidden="true"></div>
+                <div class="stage-reactive-shadow" aria-hidden="true"></div>
               </div>
             </div>
           </div>
@@ -156,19 +164,19 @@
       <div class="container story-split-layout">
         <div class="story-collage-frames" id="storyCollageFrames">
           <button type="button" class="story-frame sf-1 is-active" data-story-idx="0" aria-label="Open story 1">
-            <img src="assets/puffka/puffka-cream-onion.jpg" alt="Selected Corn and Spices" />
+            <img src="assets/packs-png/puffka-cream-onion.png" alt="Selected Corn and Spices" />
             <span class="frame-plus">+</span>
           </button>
           <button type="button" class="story-frame sf-2" data-story-idx="1" aria-label="Open story 2">
-            <img src="assets/imbo/imbo-rings.jpg" alt="Baked and Fried Craft" />
+            <img src="assets/packs-png/imbo-rings.png" alt="Baked and Fried Craft" />
             <span class="frame-plus">+</span>
           </button>
           <button type="button" class="story-frame sf-3" data-story-idx="2" aria-label="Open story 3">
-            <img src="assets/puffka/puffka-cheese-ball.jpg" alt="Sealed For Freshness" />
+            <img src="assets/packs-png/puffka-cheese-ball.png" alt="Sealed For Freshness" />
             <span class="frame-plus">+</span>
           </button>
           <button type="button" class="story-frame sf-4" data-story-idx="3" aria-label="Open story 4">
-            <img src="assets/imbo/imbo-pani-puri.jpg" alt="To Every Hand" />
+            <img src="assets/packs-png/imbo-pani-puri.png" alt="To Every Hand" />
             <span class="frame-plus">+</span>
           </button>
         </div>
@@ -315,16 +323,16 @@
                   <path class="claw-prong-right" d="M125 100 L172 156 L156 214 L144 208 L156 158 L117 108 Z" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
                 </svg>
                 <div class="claw-held-pack">
-                  <img id="clawHeldPackImg" src="assets/puffka/puffka-cheese-ball.jpg" alt="Umaiboz snack pack lifted by claw" />
+                  <img id="clawHeldPackImg" src="assets/packs-png/puffka-cheese-ball.png" alt="Umaiboz snack pack lifted by claw" />
                 </div>
               </div>
 
               <div class="claw-pack-pile" aria-hidden="true">
-                <img src="assets/imbo/imbo-rings.jpg" alt="" class="pile-pack p1" />
-                <img src="assets/puffka/puffka-cream-onion.jpg" alt="" class="pile-pack p2" />
-                <img src="assets/imbo/imbo-pani-puri.jpg" alt="" class="pile-pack p3" />
-                <img src="assets/puffka/puffka-tomato-sizzling.jpg" alt="" class="pile-pack p4" />
-                <img src="assets/imbo/imbo-mandhi.jpg" alt="" class="pile-pack p5" />
+                <img src="assets/packs-png/imbo-rings.png" alt="" class="pile-pack p1" />
+                <img src="assets/packs-png/puffka-cream-onion.png" alt="" class="pile-pack p2" />
+                <img src="assets/packs-png/imbo-pani-puri.png" alt="" class="pile-pack p3" />
+                <img src="assets/packs-png/puffka-tomato-sizzling.png" alt="" class="pile-pack p4" />
+                <img src="assets/packs-png/imbo-mandhi.png" alt="" class="pile-pack p5" />
               </div>
             </div>
           </div>

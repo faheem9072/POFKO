@@ -71,8 +71,8 @@ window.UMAIBOZ_DATA = {
       ctaHref: "#two-worlds",
       blockBg: "#ffe4e6",
       badgeBg: "#9e0b1a",
-      packA: "assets/imbo/imbo-rings.jpg",
-      packB: "assets/puffka/puffka-cheese-ball.jpg",
+      packA: "assets/packs-png/imbo-rings.png",
+      packB: "assets/packs-png/puffka-cheese-ball.png",
       image: "",
     },
     {
@@ -85,8 +85,8 @@ window.UMAIBOZ_DATA = {
       ctaHref: "#catalogue",
       blockBg: "#fee2e2",
       badgeBg: "#b91c1c",
-      packA: "assets/puffka/puffka-tomato-sizzling.jpg",
-      packB: "assets/imbo/imbo-yummy-pasta.jpg",
+      packA: "assets/packs-png/puffka-tomato-sizzling.png",
+      packB: "assets/packs-png/imbo-yummy-pasta.png",
       image: "",
     },
     {
@@ -99,8 +99,8 @@ window.UMAIBOZ_DATA = {
       ctaHref: "#flavour-picker",
       blockBg: "#fef3c7",
       badgeBg: "#b45309",
-      packA: "assets/puffka/puffka-korien-spicy.jpg",
-      packB: "assets/imbo/imbo-katori-chips.jpg",
+      packA: "assets/packs-png/puffka-korien-spicy.png",
+      packB: "assets/packs-png/imbo-katori-chips.png",
       image: "",
     },
     {
@@ -113,8 +113,8 @@ window.UMAIBOZ_DATA = {
       ctaHref: "#catalogue",
       blockBg: "#fef9c3",
       badgeBg: "#854d0e",
-      packA: "assets/puffka/puffka-sweet-corn-balls.jpg",
-      packB: "assets/puffka/puffka-cream-onion.jpg",
+      packA: "assets/packs-png/puffka-sweet-corn-balls.png",
+      packB: "assets/packs-png/puffka-cream-onion.png",
       image: "",
     },
     {
@@ -127,8 +127,8 @@ window.UMAIBOZ_DATA = {
       ctaHref: "#dealer",
       blockBg: "#dcfce7",
       badgeBg: "#15803d",
-      packA: "assets/puffka/puffka-tamarind-corn-balls.jpg",
-      packB: "assets/imbo/imbo-mandhi.jpg",
+      packA: "assets/packs-png/puffka-tamarind-corn-balls.png",
+      packB: "assets/packs-png/imbo-mandhi.png",
       image: "",
     },
     {
@@ -141,8 +141,8 @@ window.UMAIBOZ_DATA = {
       ctaHref: "#flavours",
       blockBg: "#ffedd5",
       badgeBg: "#c2410c",
-      packA: "assets/imbo/imbo-pani-puri.jpg",
-      packB: "assets/puffka/puffka-cream-onion.jpg",
+      packA: "assets/packs-png/imbo-pani-puri.png",
+      packB: "assets/packs-png/puffka-cream-onion.png",
       image: "",
     },
   ],
@@ -198,7 +198,7 @@ window.UMAIBOZ_DATA = {
       moods: ["salty", "spicy"],
       accent: "#eab308",
       tint: "#fffbeb",
-      image: "assets/imbo/imbo-rings.jpg",
+      image: "assets/packs-png/imbo-rings.png",
       description:
         "Crispy golden corn rings with playful masala seasoning and free toys inside.",
     },
@@ -212,7 +212,7 @@ window.UMAIBOZ_DATA = {
       moods: ["spicy", "salty"],
       accent: "#be123c",
       tint: "#fff1f2",
-      image: "assets/imbo/imbo-mandhi.jpg",
+      image: "assets/packs-png/imbo-mandhi.png",
       description:
         "Aromatic Mandi spice rice snack paired with a free tangy Imli Chutney sachet inside.",
     },
@@ -226,7 +226,7 @@ window.UMAIBOZ_DATA = {
       moods: ["cheesy", "sweet-tangy"],
       accent: "#6d28d9",
       tint: "#f5f3ff",
-      image: "assets/imbo/imbo-yummy-pasta.jpg",
+      image: "assets/packs-png/imbo-yummy-pasta.png",
       description:
         "Crunchy penne-shaped snack seasoned with savoury tomato and herb pasta flavour.",
     },
@@ -240,7 +240,7 @@ window.UMAIBOZ_DATA = {
       moods: ["spicy", "salty"],
       accent: "#db2777",
       tint: "#fdf2f8",
-      image: "assets/imbo/imbo-katori-chips.jpg",
+      image: "assets/packs-png/imbo-katori-chips.png",
       description:
         "Bowl-shaped katori fried chips with spicy crunch and free toys inside.",
     },
@@ -254,7 +254,7 @@ window.UMAIBOZ_DATA = {
       moods: ["spicy", "sweet-tangy"],
       accent: "#059669",
       tint: "#ecfdf5",
-      image: "assets/imbo/imbo-pani-puri.jpg",
+      image: "assets/packs-png/imbo-pani-puri.png",
       description:
         "3-step street-style Pani Puri snack kit with crispy puffs and free Jaljeera powder.",
     },
@@ -270,7 +270,7 @@ window.UMAIBOZ_DATA = {
       moods: ["cheesy", "salty"],
       accent: "#16a34a",
       tint: "#f0fdf4",
-      image: "assets/puffka/puffka-cream-onion.jpg",
+      image: "assets/packs-png/puffka-cream-onion.png",
       description:
         "Smooth sour-cream and garden onion seasoning on light oven-baked corn balls.",
     },
@@ -284,7 +284,7 @@ window.UMAIBOZ_DATA = {
       moods: ["sweet-tangy", "salty"],
       accent: "#7c3aed",
       tint: "#f5f3ff",
-      image: "assets/puffka/puffka-sweet-corn-balls.jpg",
+      image: "assets/packs-png/puffka-sweet-corn-balls.png",
       description:
         "Golden oven-baked corn balls finished with gentle sweet corn taste.",
     },
@@ -298,7 +298,7 @@ window.UMAIBOZ_DATA = {
       moods: ["cheesy", "salty"],
       accent: "#d97706",
       tint: "#fffbeb",
-      image: "assets/puffka/puffka-cheese-ball.jpg",
+      image: "assets/packs-png/puffka-cheese-ball.png",
       description:
         "Baked corn balls coated in rich, savoury cheddar cheese seasoning.",
     },
@@ -312,7 +312,7 @@ window.UMAIBOZ_DATA = {
       moods: ["sweet-tangy", "spicy"],
       accent: "#9a3412",
       tint: "#fff7ed",
-      image: "assets/puffka/puffka-tamarind-corn-balls.jpg",
+      image: "assets/packs-png/puffka-tamarind-corn-balls.png",
       description:
         "Bold sweet-and-tangy tamarind glaze over crisp oven-baked corn balls.",
     },
@@ -326,7 +326,7 @@ window.UMAIBOZ_DATA = {
       moods: ["sweet-tangy", "spicy"],
       accent: "#dc2626",
       tint: "#fef2f2",
-      image: "assets/puffka/puffka-tomato-sizzling.jpg",
+      image: "assets/packs-png/puffka-tomato-sizzling.png",
       description:
         "Zesty sun-ripened tomato paired with sizzling spice on baked corn curls.",
     },
@@ -340,7 +340,7 @@ window.UMAIBOZ_DATA = {
       moods: ["spicy"],
       accent: "#b91c1c",
       tint: "#fff1f2",
-      image: "assets/puffka/puffka-korien-spicy.jpg",
+      image: "assets/packs-png/puffka-korien-spicy.png",
       description:
         "Flame Edition baked corn curls delivering bold Korean-style chili heat.",
     },

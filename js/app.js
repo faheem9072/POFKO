@@ -44,11 +44,10 @@
     worldPackPills: document.getElementById("worldPackPills"),
     worldCtaBtn: document.getElementById("worldCtaBtn"),
     world3dStage: document.getElementById("world3dStage"),
-    world3dCard: document.getElementById("world3dCard"),
+    stageGlow: document.getElementById("stageGlow"),
+    stageTiltWrap: document.getElementById("stageTiltWrap"),
+    stagePacketShell: document.getElementById("stagePacketShell"),
     worldPackImg: document.getElementById("worldPackImg"),
-    worldBackLogo: document.getElementById("worldBackLogo"),
-    worldBackTitle: document.getElementById("worldBackTitle"),
-    worldBackTag: document.getElementById("worldBackTag"),
 
     flavourNamesTrack: document.getElementById("flavourNamesTrack"),
     storyCollageFrames: document.getElementById("storyCollageFrames"),
@@ -128,10 +127,10 @@
 
           <div class="gift-stage" id="giftStage">
             <div class="gift-pop-packs" aria-hidden="true">
-              <img src="assets/imbo/imbo-rings.jpg" alt="" class="pop-pack pp1" />
-              <img src="assets/puffka/puffka-cheese-ball.jpg" alt="" class="pop-pack pp2" />
-              <img src="assets/imbo/imbo-pani-puri.jpg" alt="" class="pop-pack pp3" />
-              <img src="assets/puffka/puffka-tomato-sizzling.jpg" alt="" class="pop-pack pp4" />
+              <img src="assets/packs-png/imbo-rings.png" alt="" class="pop-pack pp1" />
+              <img src="assets/packs-png/puffka-cheese-ball.png" alt="" class="pop-pack pp2" />
+              <img src="assets/packs-png/imbo-pani-puri.png" alt="" class="pop-pack pp3" />
+              <img src="assets/packs-png/puffka-tomato-sizzling.png" alt="" class="pop-pack pp4" />
             </div>
             <div class="gift-burst-confetti" aria-hidden="true">${confettiPieces}</div>
             <button type="button" class="gift-box-btn" id="xmasGiftBtn" aria-label="Tap to unwrap the crunch">
@@ -195,8 +194,8 @@
           </div>
 
           <div class="ny-packs-row">
-            <img src="assets/puffka/puffka-korien-spicy.jpg" alt="POFAK Dubai Korien Spicy" />
-            <img src="assets/imbo/imbo-yummy-pasta.jpg" alt="Imbo Yummy Pasta" />
+            <img src="assets/packs-png/puffka-korien-spicy.png" alt="POFAK Dubai Korien Spicy" />
+            <img src="assets/packs-png/imbo-yummy-pasta.png" alt="Imbo Yummy Pasta" />
           </div>
         </div>
       </div>
@@ -359,7 +358,27 @@
     }, delayMs);
   }
 
-  /* ---------------- 3. BRAND SWITCH ("Two worlds, one crunch") + 3D PACKET ---------------- */
+  /* ---------------- 3. BRAND SWITCH ("Two worlds, one crunch") + FLOATING FLAVOUR STAGE ---------------- */
+  let worldFlavourTimer = null;
+  let stagePaused = false;
+
+  function toTransparentPackSrc(item) {
+    const file = item.image.split("/").pop().replace(".jpg", ".png");
+    return `assets/packs-png/${file}`;
+  }
+
+  function startWorldAutoCycle() {
+    clearInterval(worldFlavourTimer);
+    worldFlavourTimer = setInterval(() => {
+      if (stagePaused) return;
+      const list = products.filter((p) => p.brand === state.activeWorld);
+      if (list.length < 2) return;
+      const idx = list.findIndex((p) => p.id === state.activeWorldPackId);
+      const next = list[(idx + 1) % list.length];
+      setWorldPacket(next.id, true);
+    }, 4000);
+  }
+
   function initTwoWorlds() {
     el.worldToggleBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -370,59 +389,72 @@
     el.worldPackPills.addEventListener("click", (e) => {
       const pill = e.target.closest("[data-world-pack]");
       if (!pill) return;
-      setWorldPacket(pill.dataset.worldPack);
+      setWorldPacket(pill.dataset.worldPack, true);
+      startWorldAutoCycle();
     });
 
-    let rotY = -12;
-    let rotX = 4;
-    let dragging = false;
-    let lastX = 0;
-    let lastY = 0;
+    // Smooth <= 15deg pointer / touch tilt following user
+    let curX = 0;
+    let curY = 0;
+    let targetX = 0;
+    let targetY = 0;
 
-    function applyTransform() {
-      el.world3dCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    function updateTiltFromPoint(clientX, clientY) {
+      const rect = el.world3dStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height) * 2 - 1));
+      targetY = nx * 15;
+      targetX = -ny * 15;
     }
 
-    function animate() {
-      if (!dragging) {
-        rotY += 0.32;
-        rotX += (4 - rotX) * 0.04;
-        applyTransform();
+    function tiltLoop() {
+      curX += (targetX - curX) * 0.14;
+      curY += (targetY - curY) * 0.14;
+      if (el.stageTiltWrap) {
+        el.stageTiltWrap.style.transform = `rotateX(${curX.toFixed(2)}deg) rotateY(${curY.toFixed(2)}deg)`;
       }
-      requestAnimationFrame(animate);
+      requestAnimationFrame(tiltLoop);
     }
 
-    el.world3dStage.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      el.world3dStage.setPointerCapture(e.pointerId);
+    el.world3dStage.addEventListener("mouseenter", () => {
+      stagePaused = true;
+    });
+    el.world3dStage.addEventListener("mousemove", (e) => {
+      updateTiltFromPoint(e.clientX, e.clientY);
+    });
+    el.world3dStage.addEventListener("mouseleave", () => {
+      stagePaused = false;
+      targetX = 0;
+      targetY = 0;
     });
 
-    el.world3dStage.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      rotY += dx * 0.55;
-      rotX = Math.max(-24, Math.min(24, rotX - dy * 0.35));
-      lastX = e.clientX;
-      lastY = e.clientY;
-      applyTransform();
+    el.world3dStage.addEventListener(
+      "touchstart",
+      (e) => {
+        stagePaused = true;
+        if (e.touches[0]) updateTiltFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+      },
+      { passive: true }
+    );
+    el.world3dStage.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches[0]) updateTiltFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+      },
+      { passive: true }
+    );
+    el.world3dStage.addEventListener("touchend", () => {
+      targetX = 0;
+      targetY = 0;
+      setTimeout(() => {
+        stagePaused = false;
+      }, 1400);
     });
-
-    function releaseDrag(e) {
-      if (!dragging) return;
-      dragging = false;
-      if (el.world3dStage.hasPointerCapture(e.pointerId)) {
-        el.world3dStage.releasePointerCapture(e.pointerId);
-      }
-    }
-
-    el.world3dStage.addEventListener("pointerup", releaseDrag);
-    el.world3dStage.addEventListener("pointercancel", releaseDrag);
 
     setWorld("imbo");
-    requestAnimationFrame(animate);
+    startWorldAutoCycle();
+    requestAnimationFrame(tiltLoop);
   }
 
   function setWorld(worldKey) {
@@ -451,23 +483,46 @@
       )
       .join("");
 
-    setWorldPacket(w.defaultPackId);
+    setWorldPacket(w.defaultPackId, true);
+    startWorldAutoCycle();
   }
 
-  function setWorldPacket(packId) {
+  function setWorldPacket(packId, animate = false) {
     const item = products.find((p) => p.id === packId);
     if (!item) return;
     state.activeWorldPackId = item.id;
 
-    el.worldPackImg.src = item.image;
-    el.worldPackImg.alt = `${item.brandLabel} ${item.name}`;
-    el.worldBackLogo.src = item.brand === "imbo" ? logos.imbo : logos.pofak;
-    el.worldBackTitle.textContent = item.name;
-    el.worldBackTag.textContent = item.tagline;
-
     el.worldPackPills.querySelectorAll(".world-pack-pill").forEach((pill) => {
       pill.classList.toggle("active", pill.dataset.worldPack === item.id);
     });
+
+    if (el.stageGlow) {
+      el.stageGlow.style.background = `radial-gradient(circle, ${item.accent}88 0%, ${item.accent}28 52%, transparent 74%)`;
+    }
+
+    const nextSrc = toTransparentPackSrc(item);
+    if (!animate || !el.stagePacketShell) {
+      el.worldPackImg.src = nextSrc;
+      el.worldPackImg.alt = `${item.brandLabel} ${item.name}`;
+      return;
+    }
+
+    el.stagePacketShell.classList.remove("is-entering");
+    el.stagePacketShell.classList.add("is-exiting");
+
+    el.world3dStage.classList.remove("is-bursting");
+    void el.world3dStage.offsetWidth;
+    el.world3dStage.classList.add("is-bursting");
+    setTimeout(() => {
+      el.world3dStage.classList.remove("is-bursting");
+    }, 650);
+
+    setTimeout(() => {
+      el.worldPackImg.src = nextSrc;
+      el.worldPackImg.alt = `${item.brandLabel} ${item.name}`;
+      el.stagePacketShell.classList.remove("is-exiting");
+      el.stagePacketShell.classList.add("is-entering");
+    }, 180);
   }
 
   /* ---------------- 4. MOVING STRIP OF FLAVOUR NAMES ---------------- */
