@@ -856,7 +856,11 @@
 
   function renderFooterSocials() {
     el.footerSocials.innerHTML = company.socials
-      .map((s) => `<li><a href="${s.href}">${s.label} <small>${s.note}</small></a></li>`)
+      .map((s) => {
+        const isExternal = s.href.startsWith("http");
+        const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return `<li><a href="${s.href}"${attrs}>${s.label} <small>${s.note}</small></a></li>`;
+      })
       .join("");
   }
 

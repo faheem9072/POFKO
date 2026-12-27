@@ -15,10 +15,12 @@ window.UMAIBOZ_DATA = {
     email: "contact@umaibozfoods.com [Placeholder]",
     address: "UMAIBOZ FOODS LLP, KSIDC Industrial Growth Centre, Valiya Velicham, Koothuparamba, Kannur, Kerala 670643",
     socials: [
-      { label: "Instagram", href: "#contact", note: "[Add URL]" },
-      { label: "Facebook", href: "#contact", note: "[Add URL]" },
-      { label: "YouTube", href: "#contact", note: "[Add URL]" },
-      { label: "LinkedIn", href: "#contact", note: "[Add URL]" },
+      {
+        label: "Instagram",
+        href: "https://www.instagram.com/umaibozfoods?utm_source=qr&dmpr=MXNuaXJta29vNjE2dQ==",
+        note: "@umaibozfoods",
+      },
+      { label: "Facebook", href: "#contact", note: "[Coming Soon]" },
     ],
   },
 

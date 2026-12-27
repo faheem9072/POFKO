@@ -235,9 +235,10 @@ h4 {
 .btn-dealer-nav {
   background: var(--umaiboz-red);
   color: #fff;
-  padding: 6px 12px;
-  font-size: 0.72rem;
+  padding: 4px 10px;
+  font-size: 0.68rem;
   font-weight: 700;
+  line-height: 1.1;
 }
 
 .mobile-menu-btn {
@@ -918,33 +919,33 @@ h4 {
   background: #fff;
   border: 1.5px solid var(--border-soft);
   border-radius: 999px;
-  padding: 4px;
-  gap: 4px;
+  padding: 3px;
+  gap: 3px;
   box-shadow: var(--shadow-sm);
 }
 
 .world-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   border: none;
   background: transparent;
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   cursor: pointer;
   color: var(--ink-soft);
   transition: all 0.25s ease;
 }
 
 .world-toggle-btn img {
-  height: 18px;
+  height: 15px;
   width: auto;
-  max-width: 34px;
+  max-width: 28px;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .world-toggle-btn.active[data-world="imbo"] {
@@ -1354,8 +1355,8 @@ h4 {
 .stage-packet-shell {
   position: relative;
   width: min(255px, 66vw);
-  overflow: hidden;
-  border-radius: 14px;
+  overflow: visible;
+  border-radius: 0;
   transition: transform 0.22s ease, opacity 0.2s ease;
 }
 
@@ -1367,14 +1368,9 @@ h4 {
   filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.22));
 }
 
-/* Soft diagonal light sweep across front of packet */
+/* Light sweep hidden so transparent PNG packs show cleanly with zero box edge */
 .pack-light-sweep {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.34) 48%, transparent 72%);
-  transform: translateX(-130%);
-  animation: lightSweep 4.6s ease-in-out infinite;
-  pointer-events: none;
+  display: none;
 }
 
 @keyframes lightSweep {
@@ -1525,6 +1521,37 @@ h4 {
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   align-items: start;
+}
+
+.story-factory-hero {
+  grid-column: 1 / -1;
+  position: relative;
+  border-radius: 20px;
+  border: 6px solid #e7d8c3;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.story-factory-hero img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.factory-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(22, 17, 19, 0.84);
+  color: var(--pofak-gold);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
 }
 
 .story-frame {
@@ -2401,6 +2428,60 @@ h4 {
   background: var(--bg-soft);
 }
 
+.about-factory-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  padding: 18px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+  align-items: center;
+}
+
+.about-factory-media {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-factory-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.about-factory-copy {
+  padding: 4px 8px;
+}
+
+.about-factory-copy h3 {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  margin-bottom: 10px;
+}
+
+.about-factory-copy p {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+
+.about-factory-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-insta-link {
+  background: linear-gradient(135deg, #c13584, #e1306c, #fd1d1d);
+  color: #fff;
+  padding: 9px 18px;
+  font-size: 0.84rem;
+}
+
 .avm-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -2601,7 +2682,10 @@ h4 {
 
 .modal-media img {
   max-height: 340px;
-  border-radius: 12px;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
 }
 
 .modal-brand-pill {
@@ -2660,8 +2744,8 @@ h4 {
   }
 
   .btn-dealer-nav {
-    padding: 5px 9px;
-    font-size: 0.66rem;
+    padding: 4px 8px;
+    font-size: 0.62rem;
     white-space: nowrap;
   }
 
@@ -2711,20 +2795,20 @@ h4 {
   .world-toggle {
     width: auto;
     display: inline-flex;
-    padding: 4px;
-    gap: 4px;
+    padding: 3px;
+    gap: 3px;
   }
 
   .world-toggle-btn {
     justify-content: center;
-    padding: 5px 10px;
-    font-size: 0.74rem;
-    gap: 5px;
+    padding: 4px 8px;
+    font-size: 0.68rem;
+    gap: 4px;
   }
 
   .world-toggle-btn img {
-    height: 16px;
-    max-width: 30px;
+    height: 14px;
+    max-width: 26px;
   }
 
   .world-stage {
@@ -2998,6 +3082,12 @@ h4 {
 
   .avm-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-factory-banner {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    padding: 24px;
   }
 
   .footer-grid {
