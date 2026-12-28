@@ -2756,40 +2756,70 @@ h4 {
 }
 
 @media (max-width: 679px) {
+  .btn-pill {
+    padding: 9px 16px;
+    font-size: 0.78rem;
+  }
+
   .flyer-slide {
-    min-height: 390px;
-    padding: 26px 46px 46px;
-    gap: 16px;
+    min-height: 310px;
+    padding: 20px 40px 38px;
+    gap: 12px;
+  }
+
+  .flyer-badge {
+    font-size: 0.62rem;
+    padding: 4px 10px;
+    margin-bottom: 8px;
   }
 
   .flyer-copy h2 {
-    font-size: 1.55rem;
+    font-size: 1.28rem;
+    line-height: 1.16;
+    margin-bottom: 6px;
   }
 
   .flyer-copy p {
-    font-size: 0.88rem;
+    font-size: 0.78rem;
+    margin-bottom: 12px;
   }
 
   .flyer-pack-a {
-    width: 112px;
+    width: 92px;
   }
 
   .flyer-pack-b {
-    width: 98px;
+    width: 80px;
+  }
+
+  .ny-packs-row img {
+    width: 84px;
+  }
+
+  .pop-pack {
+    width: 64px;
+  }
+
+  .festive-heading {
+    font-size: 1.45rem;
+  }
+
+  .festive-sub {
+    font-size: 0.8rem;
   }
 
   .slider-arrow {
-    width: 32px;
-    height: 32px;
-    font-size: 1.25rem;
+    width: 30px;
+    height: 30px;
+    font-size: 1.15rem;
   }
 
   .slider-arrow.prev {
-    left: 8px;
+    left: 6px;
   }
 
   .slider-arrow.next {
-    right: 8px;
+    right: 6px;
   }
 
   /* Compact Two-Worlds Toggle on Phone */
@@ -2813,8 +2843,8 @@ h4 {
   }
 
   .world-stage {
-    padding: 22px 18px 24px;
-    border-radius: 24px;
+    padding: 18px 14px 20px;
+    border-radius: 20px;
   }
 
   .world-copy {
@@ -2827,13 +2857,30 @@ h4 {
     justify-content: center;
   }
 
+  .world-brand-badge {
+    font-size: 0.64rem;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .world-brand-badge img {
+    height: 22px;
+  }
+
   .world-headline {
-    font-size: 1.95rem;
+    font-size: 1.48rem;
+    margin-bottom: 6px;
   }
 
   .world-desc {
-    font-size: 0.88rem;
+    font-size: 0.78rem;
     margin-inline: auto;
+    margin-bottom: 12px;
+  }
+
+  .world-pack-pill {
+    padding: 5px 10px;
+    font-size: 0.7rem;
   }
 
   .floating-chips .c5,
@@ -2841,118 +2888,193 @@ h4 {
     display: none;
   }
 
+  .flavour-stage {
+    min-height: 250px;
+    padding: 10px 0 26px;
+  }
+
   .stage-packet-shell {
-    width: min(215px, 60vw);
+    width: min(162px, 46vw);
+  }
+
+  .stage-packet-img {
+    max-height: 225px;
   }
 
   .stage-glow {
-    width: 240px;
-    height: 240px;
+    width: 190px;
+    height: 190px;
+  }
+
+  .stage-podium {
+    width: 165px;
+    height: 24px;
+    bottom: 12px;
+  }
+
+  .flavour-name-item {
+    font-size: 0.92rem;
+    padding: 0 14px;
+    gap: 8px;
   }
 
   /* Story Mobile Polish */
   .story-section {
-    padding: 40px 0;
+    padding: 36px 0;
   }
 
   .story-collage-frames {
-    gap: 12px;
+    gap: 10px;
+  }
+
+  .story-content-col h2,
+  .tilted-head h2,
+  .mood-header h2,
+  .catalogue-head h2,
+  .section-head h2 {
+    font-size: 1.42rem;
+  }
+
+  .story-lead,
+  .mood-header p,
+  .avm-card p,
+  .about-factory-copy p {
+    font-size: 0.8rem;
+  }
+
+  .story-title-group h3 {
+    font-size: 0.98rem;
+  }
+
+  .story-title-group p,
+  .story-detail {
+    font-size: 0.76rem;
   }
 
   .frame-plus {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     top: -8px;
     right: -8px;
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   /* Tilted Flavours Mobile Cards */
   .tilted-card {
-    width: 204px;
-    padding: 14px;
-    border-radius: 20px;
-  }
-
-  .tilted-card h3 {
-    font-size: 1.05rem;
-  }
-
-  /* Mood Picker Mobile */
-  .mood-box {
-    padding: 22px 16px;
-    border-radius: 24px;
-  }
-
-  .mood-btn {
-    padding: 8px 14px;
-    font-size: 0.8rem;
-  }
-
-  .mood-results-grid {
-    gap: 10px;
-  }
-
-  .mood-card {
-    padding: 10px;
-    border-radius: 16px;
-  }
-
-  .mood-card img {
-    width: 100%;
-    max-width: 108px;
-  }
-
-  /* Crisp 2-Column Mobile Catalogue Grid */
-  .cat-filter-bar {
-    gap: 8px;
-  }
-
-  .cat-filter-btn {
-    padding: 7px 12px;
-    font-size: 0.8rem;
-  }
-
-  .cat-filter-btn img {
-    height: 24px;
-    max-width: 44px;
-  }
-
-  .catalogue-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .cat-card {
+    width: 158px;
     padding: 10px 10px 12px;
     border-radius: 18px;
   }
 
-  .cat-stage {
-    padding: 12px 8px;
-    border-radius: 14px;
+  .tilted-card img {
     margin-bottom: 10px;
+  }
+
+  .tilted-card h3 {
+    font-size: 0.9rem;
+  }
+
+  .tilted-card span {
+    font-size: 0.64rem;
+  }
+
+  /* Mood Picker Mobile */
+  .mood-box {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .mood-btn {
+    padding: 6px 12px;
+    font-size: 0.74rem;
+  }
+
+  .mood-results-grid {
+    gap: 8px;
+  }
+
+  .mood-card {
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .mood-card img {
+    width: 100%;
+    max-width: 82px;
+  }
+
+  .mood-card strong {
+    font-size: 0.84rem;
+  }
+
+  .mood-card span {
+    font-size: 0.64rem;
+  }
+
+  .why-circle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .why-circle svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .why-item strong {
+    font-size: 1rem;
+  }
+
+  /* Crisp 2-Column Mobile Catalogue Grid */
+  .cat-filter-bar {
+    gap: 6px;
+  }
+
+  .cat-filter-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+  }
+
+  .cat-filter-btn img {
+    height: 20px;
+    max-width: 38px;
+  }
+
+  .catalogue-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .cat-card {
+    padding: 8px 8px 10px;
+    border-radius: 16px;
+  }
+
+  .cat-stage {
+    padding: 10px 6px;
+    border-radius: 12px;
+    margin-bottom: 8px;
   }
 
   .cat-stage img {
     width: 100%;
-    max-width: 126px;
+    max-width: 96px;
   }
 
   .cat-chip {
-    top: 6px;
-    left: 6px;
-    font-size: 0.6rem;
-    padding: 3px 7px;
+    top: 5px;
+    left: 5px;
+    font-size: 0.56rem;
+    padding: 2px 6px;
   }
 
   .cat-card h3 {
-    font-size: 1.02rem;
+    font-size: 0.88rem;
   }
 
   .cat-tag {
-    font-size: 0.68rem;
-    margin-bottom: 6px;
+    font-size: 0.64rem;
+    margin-bottom: 5px;
   }
 
   .cat-card p {
@@ -2960,16 +3082,16 @@ h4 {
   }
 
   .cat-view-btn {
-    padding: 8px 10px;
-    font-size: 0.76rem;
+    padding: 6px 8px;
+    font-size: 0.7rem;
   }
 
   /* Claw Ticket Banner Mobile Proportions */
   .claw-ticket-banner {
     background: var(--imbo-yellow);
-    border-radius: 26px;
+    border-radius: 22px;
     outline: 3px solid #fff;
-    outline-offset: -12px;
+    outline-offset: -10px;
     min-height: auto;
   }
 
@@ -2978,13 +3100,17 @@ h4 {
   }
 
   .dealer-banner-grid {
-    padding: 28px 20px 0;
+    padding: 24px 16px 0;
     text-align: center;
+  }
+
+  .dealer-banner-copy h2 {
+    font-size: 1.65rem;
   }
 
   .dealer-banner-copy p {
     margin-inline: auto;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
   }
 
   .dealer-banner-actions {
@@ -2992,35 +3118,54 @@ h4 {
   }
 
   .claw-stage-col {
-    height: 270px;
+    height: 225px;
   }
 
   .crane-svg {
-    width: 148px;
+    width: 122px;
   }
 
   .claw-held-pack {
-    width: 104px;
-    margin-top: -90px;
+    width: 82px;
+    margin-top: -74px;
   }
 
   .claw-pack-pile {
-    height: 112px;
+    height: 92px;
   }
 
   .pile-pack {
-    width: 82px;
+    width: 68px;
+  }
+
+  .about-factory-banner {
+    padding: 14px;
+    border-radius: 20px;
+    gap: 14px;
+  }
+
+  .about-factory-copy h3,
+  .avm-card h3 {
+    font-size: 1.12rem;
   }
 
   /* Contact & Footer Mobile */
   .contact-card-dark {
-    padding: 22px 18px;
-    border-radius: 20px;
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+
+  .contact-card-dark h2 {
+    font-size: 1.38rem;
+  }
+
+  .contact-card-dark p {
+    font-size: 0.8rem;
   }
 
   .contact-pill-item {
-    font-size: 0.8rem;
-    padding: 8px 14px;
+    font-size: 0.74rem;
+    padding: 6px 12px;
   }
 }
 
