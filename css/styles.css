@@ -356,6 +356,7 @@ h4 {
   align-items: center;
   justify-content: center;
   gap: 14px;
+  padding: 8px 0 14px;
 }
 
 .flyer-pack-a {
