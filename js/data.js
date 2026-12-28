@@ -348,3 +348,16 @@ window.UMAIBOZ_DATA = {
     },
   ],
 };
+
+(function () {
+  try {
+    var raw = localStorage.getItem("umaiboz_cms_overrides_v1");
+    if (!raw) return;
+    var ov = JSON.parse(raw);
+    if (ov.company) Object.assign(window.UMAIBOZ_DATA.company, ov.company);
+    if (ov.worlds) Object.assign(window.UMAIBOZ_DATA.worlds, ov.worlds);
+    if (Array.isArray(ov.flyers) && ov.flyers.length) window.UMAIBOZ_DATA.flyers = ov.flyers;
+    if (Array.isArray(ov.storyCards) && ov.storyCards.length) window.UMAIBOZ_DATA.storyCards = ov.storyCards;
+    if (Array.isArray(ov.products) && ov.products.length) window.UMAIBOZ_DATA.products = ov.products;
+  } catch (e) {}
+})();

@@ -821,6 +821,25 @@
       .join("\n");
 
     const waUrl = `https://wa.me/${company.phoneDigits}?text=${encodeURIComponent(msg)}`;
+
+    try {
+      const existing = JSON.parse(localStorage.getItem("umaiboz_dealer_leads_v1") || "[]");
+      existing.unshift({
+        id: `lead-${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        name,
+        firm,
+        phone,
+        city,
+        brand,
+        type,
+        notes,
+        status: "New",
+        adminNote: "",
+      });
+      localStorage.setItem("umaiboz_dealer_leads_v1", JSON.stringify(existing.slice(0, 100)));
+    } catch (_) {}
+
     el.dealerFeedback.hidden = false;
     el.dealerFeedback.className = "form-feedback";
     el.dealerFeedback.innerHTML = `Enquiry ready! <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Open WhatsApp (${company.phoneDisplay}) &rarr;</a>`;

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umaiboz Admin Portal — UMAIBOZ FOODS LLP</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/logos/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- AUTHENTICATION GATE (Always locked until valid credentials are submitted) -->
+  <section class="login-gate" id="loginGate" aria-label="Admin Sign In">
+    <div class="login-card">
+      <div class="login-brand-head">
+        <img src="assets/logos/umaiboz-logo.png" alt="UMAIBOZ FOODS LLP" class="login-logo" />
+        <div class="login-sub-badges">
+          <img src="assets/logos/imbo-logo.png" alt="Imbo" />
+          <img src="assets/logos/puffka-logo.jpg" alt="POFAK Dubai" />
+        </div>
+      </div>
+
+      <span class="eyebrow">PRIVATE WORKSPACE</span>
+      <h1>Umaiboz Admin Sign In</h1>
+      <p class="login-desc">Enter your administrator username and password to manage products, seasonal flyers, brand content, and dealer enquiries.</p>
+
+      <form id="loginForm" class="login-form" autocomplete="on" novalidate>
+        <div class="field-group">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" name="username" placeholder="Enter username" autocomplete="username" required />
+        </div>
+
+        <div class="field-group">
+          <label for="loginPass">Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="loginPass" name="password" placeholder="Enter password" autocomplete="current-password" required />
+            <button type="button" class="toggle-pass-btn" id="togglePassBtn" aria-label="Show or hide password">Show</button>
+          </div>
+        </div>
+
+        <div class="login-error" id="loginError" hidden></div>
+
+        <button type="submit" class="btn-pill btn-primary btn-full">Unlock Admin Panel &rarr;</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN CONSOLE (Hidden until signed in) -->
+  <div class="admin-shell" id="adminApp" hidden>
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="admin-brand-left">
+          <img src="assets/logos/umaiboz-logo.png" alt="UMAIBOZ FOODS LLP" class="admin-logo" />
+          <span class="admin-pill-badge">ADMIN CONSOLE</span>
+        </div>
+
+        <div class="admin-header-actions">
+          <span class="save-state-badge" id="saveStateBadge">Default Site Data</span>
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-pill btn-outline">Preview Site &nearr;</a>
+          <button type="button" class="btn-pill btn-gold" id="exportDataJsBtn">Download data.js</button>
+          <button type="button" class="btn-pill btn-dark" id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar" aria-label="Admin Navigation">
+        <nav class="admin-nav" id="adminNav">
+          <button type="button" class="nav-tab active" data-tab="overview">Dashboard Overview</button>
+          <button type="button" class="nav-tab" data-tab="products">Products &amp; Flavours</button>
+          <button type="button" class="nav-tab" data-tab="flyers">Seasonal Flyers</button>
+          <button type="button" class="nav-tab" data-tab="worlds">Brand Worlds</button>
+          <button type="button" class="nav-tab" data-tab="story">Story &amp; Craft</button>
+          <button type="button" class="nav-tab" data-tab="enquiries">Dealer Enquiries</button>
+          <button type="button" class="nav-tab" data-tab="company">Company &amp; Security</button>
+        </nav>
+
+        <div class="sidebar-quick-box">
+          <span class="eyebrow">FESTIVE PREVIEWS</span>
+          <div class="preview-links">
+            <a href="index.html?preview=christmas" target="_blank" rel="noopener noreferrer">Christmas Unwrap &nearr;</a>
+            <a href="index.html?preview=newyear" target="_blank" rel="noopener noreferrer">New Year Countdown &nearr;</a>
+            <a href="index.html?preview=midnight" target="_blank" rel="noopener noreferrer">Midnight Fireworks &nearr;</a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <!-- TAB 1: DASHBOARD OVERVIEW -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">UMAIBOZ FOODS LLP</span>
+              <h2>Website Command Centre</h2>
+            </div>
+            <button type="button" class="btn-pill btn-primary" id="quickSaveBtn">Save Local Preview</button>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="info-cards-grid">
+            <article class="admin-card">
+              <h3>How Live Publishing Works</h3>
+              <p>
+                <strong>1. Instant Browser Preview:</strong> Clicking <strong>Save Changes</strong> updates your website right away in this browser so you can inspect every change via <em>Preview Site</em>.
+              </p>
+              <p>
+                <strong>2. Publish For All Visitors:</strong> Because your live site runs on static GitHub hosting, click <strong>Download data.js</strong> and replace <code>js/data.js</code> in your repository when ready to publish globally.
+              </p>
+            </article>
+
+            <article class="admin-card">
+              <h3>Quick Actions</h3>
+              <div class="quick-btn-row">
+                <button type="button" class="btn-pill btn-outline" data-jump-tab="products">+ Manage Products</button>
+                <button type="button" class="btn-pill btn-outline" data-jump-tab="flyers">+ Edit Seasonal Flyers</button>
+                <button type="button" class="btn-pill btn-outline" data-jump-tab="enquiries">View Dealer Leads</button>
+                <button type="button" class="btn-pill btn-outline" id="exportJsonBtn">Export JSON Backup</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 2: PRODUCTS MANAGER -->
+        <section class="tab-panel" id="tab-products" hidden>
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">IMBO &amp; POFAK DUBAI</span>
+              <h2>Products &amp; Flavours</h2>
+            </div>
+            <button type="button" class="btn-pill btn-primary" id="addProductBtn">+ Add New Flavour</button>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="filter-pills" id="adminProdFilters">
+              <button type="button" class="filter-pill active" data-brand="all">All Brands</button>
+              <button type="button" class="filter-pill" data-brand="imbo">Imbo</button>
+              <button type="button" class="filter-pill" data-brand="pofak">POFAK Dubai</button>
+            </div>
+            <input type="search" id="adminProdSearch" class="search-input" placeholder="Search flavour name or category..." />
+          </div>
+
+          <div class="products-admin-grid" id="adminProductsGrid"></div>
+        </section>
+
+        <!-- TAB 3: SEASONAL FLYERS MANAGER -->
+        <section class="tab-panel" id="tab-flyers" hidden>
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">HERO SLIDER</span>
+              <h2>Seasonal Flyers &amp; Promos</h2>
+            </div>
+            <button type="button" class="btn-pill btn-primary" id="addFlyerBtn">+ Add Flyer Slide</button>
+          </div>
+
+          <div class="flyers-admin-list" id="adminFlyersList"></div>
+        </section>
+
+        <!-- TAB 4: BRAND WORLDS -->
+        <section class="tab-panel" id="tab-worlds" hidden>
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">TWO WORLDS, ONE CRUNCH</span>
+              <h2>Brand Showcase Copy</h2>
+            </div>
+          </div>
+
+          <div class="worlds-admin-grid" id="adminWorldsGrid"></div>
+        </section>
+
+        <!-- TAB 5: STORY CARDS -->
+        <section class="tab-panel" id="tab-story" hidden>
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">FROM OUR KITCHEN TO YOUR HAND</span>
+              <h2>Story Step Cards</h2>
+            </div>
+          </div>
+
+          <div class="story-admin-grid" id="adminStoryGrid"></div>
+        </section>
+
+        <!-- TAB 6: DEALER ENQUIRIES -->
+        <section class="tab-panel" id="tab-enquiries" hidden>
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">TRADE DESK INBOX</span>
+              <h2>Dealer &amp; Distributor Enquiries</h2>
+            </div>
+            <div class="panel-head-actions">
+              <button type="button" class="btn-pill btn-outline" id="addManualLeadBtn">+ Log Lead</button>
+              <button type="button" class="btn-pill btn-gold" id="exportLeadsCsvBtn">Export CSV</button>
+            </div>
+          </div>
+
+          <p class="panel-subnote">
+            Enquiries submitted from your main website's Dealer Form on this browser are captured here automatically alongside any leads you log manually.
+          </p>
+
+          <div class="leads-list" id="adminLeadsList"></div>
+        </section>
+
+        <!-- TAB 7: COMPANY, SOCIALS & SECURITY -->
+        <section class="tab-panel" id="tab-company" hidden>
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">SETTINGS &amp; CREDENTIALS</span>
+              <h2>Company Info &amp; Admin Security</h2>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <form class="admin-card form-stack" id="companySettingsForm">
+              <h3>Company &amp; Contact Details</h3>
+              <div class="field-group">
+                <label for="cfgPhoneDisplay">Display Phone</label>
+                <input type="text" id="cfgPhoneDisplay" required />
+              </div>
+              <div class="field-group">
+                <label for="cfgPhoneDigits">WhatsApp Digits (country code, no +)</label>
+                <input type="text" id="cfgPhoneDigits" required />
+              </div>
+              <div class="field-group">
+                <label for="cfgEmail">Email</label>
+                <input type="text" id="cfgEmail" required />
+              </div>
+              <div class="field-group">
+                <label for="cfgAddress">Factory / Office Address</label>
+                <textarea id="cfgAddress" rows="3" required></textarea>
+              </div>
+              <div class="field-group">
+                <label for="cfgInsta">Instagram URL</label>
+                <input type="url" id="cfgInsta" />
+              </div>
+              <div class="field-group">
+                <label for="cfgFb">Facebook URL</label>
+                <input type="text" id="cfgFb" />
+              </div>
+              <button type="submit" class="btn-pill btn-primary">Save Company Info</button>
+            </form>
+
+            <div class="settings-right-col">
+              <form class="admin-card form-stack" id="securitySettingsForm">
+                <h3>Update Admin Login (This Browser)</h3>
+                <div class="field-group">
+                  <label for="newAdminUser">New Username</label>
+                  <input type="text" id="newAdminUser" placeholder="Enter new username" required />
+                </div>
+                <div class="field-group">
+                  <label for="newAdminPass">New Password (min 6 characters)</label>
+                  <input type="password" id="newAdminPass" placeholder="Enter new password" minlength="6" required />
+                </div>
+                <button type="submit" class="btn-pill btn-dark">Update Credentials</button>
+              </form>
+
+              <div class="admin-card form-stack">
+                <h3>Backup &amp; Restore</h3>
+                <p class="muted-small">Import a previously exported JSON backup or restore the website's original data.</p>
+                <label class="btn-pill btn-outline file-upload-label">
+                  Import JSON Backup
+                  <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+                </label>
+                <button type="button" class="btn-pill btn-danger" id="resetDefaultBtn">Reset to Original Site Data</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL EDITOR FOR PRODUCT / FLYER / STORY / LEAD -->
+  <div class="modal-overlay" id="editorModal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeEditorBtn" aria-label="Close">&times;</button>
+      <h3 id="editorTitle">Edit Item</h3>
+      <form id="editorForm" class="form-stack"></form>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
