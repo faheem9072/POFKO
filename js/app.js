@@ -328,7 +328,7 @@
             </div>
             <div class="flyer-visuals">
               ${renderFlyerPack(f.packA, f.title, "flyer-pack-a")}
-              ${renderFlyerPack(f.packB, "", "flyer-pack-b")}
+              ${renderFlyerPack(f.packB, f.season + " Umaiboz snack pack", "flyer-pack-b")}
             </div>
           </div>
         `;
@@ -639,7 +639,7 @@
         (p) => `
         <button type="button" class="tilted-card ${p.brand === "imbo" ? "is-imbo-soon" : ""}" style="background:${p.accent}" data-open-modal="${p.id}">
           ${p.brand === "imbo" ? '<span class="card-soon-ribbon">&#10022; Coming Soon</span>' : ""}
-          <img src="${p.image}" alt="${p.brandLabel} ${p.name}" loading="lazy" />
+          <img src="${p.image}" alt="${p.brandLabel} ${p.name} - ${p.category}" loading="lazy" decoding="async" />
           <h3>${p.name}</h3>
           <span>${p.brandLabel}</span>
         </button>
@@ -743,7 +743,7 @@
         (p) => `
         <button type="button" class="mood-card ${p.brand === "imbo" ? "is-imbo-soon" : ""}" data-open-modal="${p.id}">
           ${p.brand === "imbo" ? '<span class="card-soon-ribbon is-sm">&#10022; Coming Soon</span>' : ""}
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <img src="${p.image}" alt="${p.brandLabel} ${p.name} - ${p.category}" loading="lazy" decoding="async" />
           <strong>${p.name}</strong>
           <span>${p.brandLabel}</span>
         </button>
@@ -821,14 +821,19 @@
           <div class="cat-stage" style="background:${p.tint}">
             <span class="cat-chip" style="background:${p.accent}">${p.brandLabel}</span>
             ${p.brand === "imbo" ? '<span class="cat-soon-pill">&#10022; Coming Soon</span>' : ""}
-            <img src="${p.image}" alt="${p.brandLabel} ${p.name}" loading="lazy" />
+            <img src="${p.image}" alt="${p.brandLabel} ${p.name} - ${p.category}" loading="lazy" decoding="async" />
           </div>
           <h3>${p.name}</h3>
           <div class="cat-tag" style="color:${p.accent}">${p.tagline}</div>
           <p>${p.description}</p>
-          <button type="button" class="btn-pill cat-view-btn" data-open-modal="${p.id}">
-            Quick View
-          </button>
+          <div class="cat-actions-pair">
+            <button type="button" class="btn-pill cat-view-btn" data-open-modal="${p.id}">
+              Quick View
+            </button>
+            <a href="products/${p.id}.html" class="btn-pill cat-detail-link" aria-label="Full details for ${p.name}">
+              Details &rarr;
+            </a>
+          </div>
         </article>
       `
       )

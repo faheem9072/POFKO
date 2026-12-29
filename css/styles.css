@@ -2409,11 +2409,127 @@ h4 {
   flex: 1;
 }
 
+.cat-actions-pair {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
 .cat-view-btn {
   border: 1.5px solid var(--border-soft);
   background: var(--bg-base);
   color: var(--ink);
   width: 100%;
+}
+
+.cat-view-btn:hover {
+  background: var(--umaiboz-red);
+  border-color: var(--umaiboz-red);
+  color: #fff;
+}
+
+.cat-detail-link {
+  border: 1.5px solid var(--border-soft);
+  background: #fff;
+  color: var(--ink);
+  padding: 10px 14px;
+  font-size: 0.82rem;
+}
+
+.cat-detail-link:hover {
+  border-color: var(--umaiboz-red);
+  color: var(--umaiboz-red);
+}
+
+/* Dedicated Category & Product SEO Subpages */
+.seo-subhero {
+  padding: 36px 0 16px;
+}
+
+.seo-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.seo-breadcrumb a:hover {
+  color: var(--umaiboz-red);
+}
+
+.seo-cat-banner {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 14px;
+}
+
+.seo-cat-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.seo-cat-banner h1 {
+  font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+}
+
+.seo-cat-banner p {
+  margin: 0;
+  max-width: 720px;
+  color: var(--ink-soft);
+}
+
+.seo-cat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: var(--border-soft);
+  color: var(--ink);
+}
+
+.seo-prod-detail {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  align-items: center;
+}
+
+.seo-prod-stage {
+  position: relative;
+  border-radius: 22px;
+  padding: 28px 18px;
+  display: grid;
+  place-items: center;
+}
+
+.seo-prod-stage img {
+  width: min(260px, 75%);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(25, 19, 20, 0.2));
+}
+
+.seo-prod-copy h1 {
+  font-size: clamp(1.8rem, 3.4vw, 2.55rem);
+  margin-bottom: 6px;
 }
 
 /* ---------------- 10. BECOME OUR DEALER (Scalloped Ticket + Animated Claw Crane + Form) ---------------- */
@@ -3439,9 +3555,14 @@ h4 {
     display: none;
   }
 
-  .cat-view-btn {
+  .cat-actions-pair {
+    gap: 6px;
+  }
+
+  .cat-view-btn,
+  .cat-detail-link {
     padding: 6px 8px;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
   }
 
   /* Claw Ticket Banner Mobile Proportions */
