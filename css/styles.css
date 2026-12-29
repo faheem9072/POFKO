@@ -359,6 +359,64 @@ h4 {
   padding: 8px 0 14px;
 }
 
+.flyer-pack-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coming-soon-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(22, 17, 19, 0.9);
+  color: var(--imbo-yellow);
+  border: 1.5px solid rgba(255, 204, 0, 0.65);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.flyer-factory-frame {
+  position: relative;
+  width: min(440px, 100%);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 38px rgba(25, 19, 20, 0.22);
+  background: #fff;
+}
+
+.flyer-factory-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.factory-slide-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(22, 17, 19, 0.85);
+  color: var(--pofak-gold);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
 .flyer-pack-a {
   width: 170px;
   border-radius: 0;
@@ -1369,6 +1427,31 @@ h4 {
   filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.22));
 }
 
+.stage-coming-soon {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: linear-gradient(135deg, #9e0b1a, #191314);
+  color: var(--imbo-yellow);
+  border: 1.5px solid rgba(255, 204, 0, 0.78);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.stage-coming-soon[hidden] {
+  display: none;
+}
+
 /* Light sweep hidden so transparent PNG packs show cleanly with zero box edge */
 .pack-light-sweep {
   display: none;
@@ -1745,6 +1828,7 @@ h4 {
 }
 
 .tilted-card {
+  position: relative;
   flex: none;
   width: 262px;
   scroll-snap-align: start;
@@ -1887,6 +1971,7 @@ h4 {
 }
 
 .mood-card {
+  position: relative;
   background: var(--bg-base);
   border: 1px solid var(--border-soft);
   border-radius: 20px;
@@ -2075,6 +2160,32 @@ h4 {
   font-weight: 800;
   padding: 4px 10px;
   border-radius: 999px;
+}
+
+.card-soon-ribbon,
+.cat-soon-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(22, 17, 19, 0.88);
+  color: var(--imbo-yellow);
+  border: 1px solid rgba(255, 204, 0, 0.65);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.card-soon-ribbon.is-sm {
+  top: 7px;
+  right: 7px;
+  font-size: 0.54rem;
+  padding: 3px 7px;
 }
 
 .cat-card h3 {
@@ -2429,6 +2540,12 @@ h4 {
   background: var(--bg-soft);
 }
 
+/* ---------------- 11B. OUR MANUFACTURING FACILITY ---------------- */
+.facility-section {
+  padding: 56px 0;
+  background: var(--bg-base);
+}
+
 .about-factory-banner {
   display: grid;
   grid-template-columns: 1fr;
@@ -2437,7 +2554,7 @@ h4 {
   border: 1px solid var(--border-soft);
   border-radius: 28px;
   padding: 18px;
-  margin-bottom: 24px;
+  margin-bottom: 0;
   box-shadow: var(--shadow-md);
   align-items: center;
 }
@@ -2792,6 +2909,31 @@ h4 {
     width: 80px;
   }
 
+  .flyer-factory-frame {
+    width: min(300px, 100%);
+    border-radius: 16px;
+  }
+
+  .coming-soon-pill {
+    font-size: 0.52rem;
+    padding: 3px 8px;
+    bottom: 5px;
+  }
+
+  .stage-coming-soon {
+    font-size: 0.68rem;
+    padding: 4px 12px;
+    bottom: 10px;
+  }
+
+  .cat-soon-pill,
+  .card-soon-ribbon {
+    top: 6px;
+    right: 6px;
+    font-size: 0.52rem;
+    padding: 2px 6px;
+  }
+
   .ny-packs-row img {
     width: 84px;
   }
@@ -3136,6 +3278,10 @@ h4 {
 
   .pile-pack {
     width: 68px;
+  }
+
+  .facility-section {
+    padding: 38px 0;
   }
 
   .about-factory-banner {

@@ -36,7 +36,7 @@ window.UMAIBOZ_DATA = {
       id: "imbo",
       label: "Imbo",
       logo: "assets/logos/imbo-logo.png",
-      badge: "FUN KA FULL ON • ₹5/- PACKS",
+      badge: "FUN KA FULL ON • ₹5/- PACKS • COMING SOON",
       headline: "Street Crunch, Pure Masti.",
       description:
         "Bold Ruby Red & Sunshine Gold energy — crunchy corn rings, Mandi spice rice, Yummy Pasta, Katori Fried Chips, and interactive Pani Puri kits.",
@@ -75,6 +75,21 @@ window.UMAIBOZ_DATA = {
       badgeBg: "#9e0b1a",
       packA: "assets/packs-png/imbo-rings.png",
       packB: "assets/packs-png/puffka-cheese-ball.png",
+      image: "",
+    },
+    {
+      id: "factory",
+      season: "OUR MANUFACTURING FACILITY",
+      title: "Crafted at KSIDC Growth Centre, Kannur",
+      subtitle:
+        "Modern snack processing, automated seasoning drums, and hygienic packaging lines for Imbo & POFAK Dubai.",
+      ctaText: "Explore Our Facility",
+      ctaHref: "#facility",
+      blockBg: "#f3eee6",
+      badgeBg: "#191314",
+      packA: "",
+      packB: "",
+      factoryImage: "assets/factory/umaiboz-factory.jpg",
       image: "",
     },
     {

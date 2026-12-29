@@ -48,6 +48,7 @@
     stageTiltWrap: document.getElementById("stageTiltWrap"),
     stagePacketShell: document.getElementById("stagePacketShell"),
     worldPackImg: document.getElementById("worldPackImg"),
+    stageComingSoon: document.getElementById("stageComingSoon"),
 
     flavourNamesTrack: document.getElementById("flavourNamesTrack"),
     storyCollageFrames: document.getElementById("storyCollageFrames"),
@@ -274,6 +275,18 @@
       return true;
     });
 
+    function renderFlyerPack(src, alt, cls) {
+      if (!src) return "";
+      const isImbo = src.includes("imbo-");
+      if (!isImbo) return `<img src="${src}" alt="${alt}" class="${cls}" />`;
+      return `
+        <div class="flyer-pack-wrap ${cls}-wrap">
+          <img src="${src}" alt="${alt}" class="${cls}" />
+          <span class="coming-soon-pill">Coming Soon</span>
+        </div>
+      `;
+    }
+
     const regularHtml = activeFlyers
       .map((f) => {
         if (f.image) {
@@ -282,6 +295,24 @@
               <a href="${f.ctaHref || "#catalogue"}">
                 <img src="${f.image}" alt="${f.title}" />
               </a>
+            </div>
+          `;
+        }
+        if (f.factoryImage) {
+          return `
+            <div class="flyer-slide" style="background:${f.blockBg}">
+              <div class="flyer-copy">
+                <span class="flyer-badge" style="background:${f.badgeBg}">${f.season}</span>
+                <h2>${f.title}</h2>
+                <p>${f.subtitle}</p>
+                <a href="${f.ctaHref}" class="btn-pill flyer-cta-btn">${f.ctaText} &rarr;</a>
+              </div>
+              <div class="flyer-visuals">
+                <div class="flyer-factory-frame">
+                  <img src="${f.factoryImage}" alt="${f.title}" />
+                  <span class="factory-slide-tag">KSIDC &bull; KANNUR</span>
+                </div>
+              </div>
             </div>
           `;
         }
@@ -294,8 +325,8 @@
               <a href="${f.ctaHref}" class="btn-pill flyer-cta-btn">${f.ctaText} &rarr;</a>
             </div>
             <div class="flyer-visuals">
-              <img src="${f.packA}" alt="${f.title}" class="flyer-pack-a" />
-              <img src="${f.packB}" alt="" class="flyer-pack-b" />
+              ${renderFlyerPack(f.packA, f.title, "flyer-pack-a")}
+              ${renderFlyerPack(f.packB, "", "flyer-pack-b")}
             </div>
           </div>
         `;
@@ -474,6 +505,9 @@
     el.worldHeadline.textContent = w.headline;
     el.worldDesc.textContent = w.description;
     el.worldCtaBtn.textContent = `Explore ${w.label} →`;
+    if (el.stageComingSoon) {
+      el.stageComingSoon.hidden = worldKey !== "imbo";
+    }
 
     const worldProducts = products.filter((p) => p.brand === worldKey);
     el.worldPackPills.innerHTML = worldProducts
@@ -595,6 +629,7 @@
       .map(
         (p) => `
         <button type="button" class="tilted-card" style="background:${p.accent}" data-open-modal="${p.id}">
+          ${p.brand === "imbo" ? '<span class="card-soon-ribbon">Coming Soon</span>' : ""}
           <img src="${p.image}" alt="${p.brandLabel} ${p.name}" loading="lazy" />
           <h3>${p.name}</h3>
           <span>${p.brandLabel}</span>
@@ -698,6 +733,7 @@
       .map(
         (p) => `
         <button type="button" class="mood-card" data-open-modal="${p.id}">
+          ${p.brand === "imbo" ? '<span class="card-soon-ribbon is-sm">Coming Soon</span>' : ""}
           <img src="${p.image}" alt="${p.name}" loading="lazy" />
           <strong>${p.name}</strong>
           <span>${p.brandLabel}</span>
@@ -775,6 +811,7 @@
         <article class="cat-card">
           <div class="cat-stage" style="background:${p.tint}">
             <span class="cat-chip" style="background:${p.accent}">${p.brandLabel}</span>
+            ${p.brand === "imbo" ? '<span class="cat-soon-pill">Coming Soon</span>' : ""}
             <img src="${p.image}" alt="${p.brandLabel} ${p.name}" loading="lazy" />
           </div>
           <h3>${p.name}</h3>
@@ -854,7 +891,7 @@
     el.modalMediaBg.style.background = item.tint;
     el.modalImg.src = item.image;
     el.modalImg.alt = `${item.brandLabel} ${item.name}`;
-    el.modalBrandPill.textContent = item.brandLabel;
+    el.modalBrandPill.textContent = item.brand === "imbo" ? "Imbo • Coming Soon" : item.brandLabel;
     el.modalTitle.textContent = item.name;
     el.modalTagline.textContent = item.tagline;
     el.modalTagline.style.color = item.accent;
