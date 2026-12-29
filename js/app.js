@@ -39,6 +39,7 @@
     worldStage: document.getElementById("worldStage"),
     worldLogoImg: document.getElementById("worldLogoImg"),
     worldBadgeText: document.getElementById("worldBadgeText"),
+    worldLaunchPill: document.getElementById("worldLaunchPill"),
     worldHeadline: document.getElementById("worldHeadline"),
     worldDesc: document.getElementById("worldDesc"),
     worldPackPills: document.getElementById("worldPackPills"),
@@ -54,6 +55,7 @@
     storyCollageFrames: document.getElementById("storyCollageFrames"),
     storyCardsGrid: document.getElementById("storyCardsGrid"),
     clawHeldPackImg: document.getElementById("clawHeldPackImg"),
+    clawSoonTag: document.getElementById("clawSoonTag"),
     tiltedScrollRow: document.getElementById("tiltedScrollRow"),
     tiltedPrevBtn: document.getElementById("tiltedPrevBtn"),
     tiltedNextBtn: document.getElementById("tiltedNextBtn"),
@@ -282,7 +284,7 @@
       return `
         <div class="flyer-pack-wrap ${cls}-wrap">
           <img src="${src}" alt="${alt}" class="${cls}" />
-          <span class="coming-soon-pill">Coming Soon</span>
+          <span class="coming-soon-pill"><span class="soon-dot"></span>Coming Soon</span>
         </div>
       `;
     }
@@ -504,7 +506,11 @@
     el.worldBadgeText.textContent = w.badge;
     el.worldHeadline.textContent = w.headline;
     el.worldDesc.textContent = w.description;
-    el.worldCtaBtn.textContent = `Explore ${w.label} →`;
+    el.worldCtaBtn.textContent =
+      worldKey === "imbo" ? "Preview Imbo • Coming Soon →" : `Explore ${w.label} →`;
+    if (el.worldLaunchPill) {
+      el.worldLaunchPill.hidden = worldKey !== "imbo";
+    }
     if (el.stageComingSoon) {
       el.stageComingSoon.hidden = worldKey !== "imbo";
     }
@@ -620,6 +626,9 @@
       idx = (idx + 1) % products.length;
       el.clawHeldPackImg.src = products[idx].image;
       el.clawHeldPackImg.alt = products[idx].name;
+      if (el.clawSoonTag) {
+        el.clawSoonTag.hidden = products[idx].brand !== "imbo";
+      }
     }, 5200);
   }
 
@@ -628,8 +637,8 @@
     const realCards = products
       .map(
         (p) => `
-        <button type="button" class="tilted-card" style="background:${p.accent}" data-open-modal="${p.id}">
-          ${p.brand === "imbo" ? '<span class="card-soon-ribbon">Coming Soon</span>' : ""}
+        <button type="button" class="tilted-card ${p.brand === "imbo" ? "is-imbo-soon" : ""}" style="background:${p.accent}" data-open-modal="${p.id}">
+          ${p.brand === "imbo" ? '<span class="card-soon-ribbon">&#10022; Coming Soon</span>' : ""}
           <img src="${p.image}" alt="${p.brandLabel} ${p.name}" loading="lazy" />
           <h3>${p.name}</h3>
           <span>${p.brandLabel}</span>
@@ -732,8 +741,8 @@
     el.moodResultsGrid.innerHTML = matches
       .map(
         (p) => `
-        <button type="button" class="mood-card" data-open-modal="${p.id}">
-          ${p.brand === "imbo" ? '<span class="card-soon-ribbon is-sm">Coming Soon</span>' : ""}
+        <button type="button" class="mood-card ${p.brand === "imbo" ? "is-imbo-soon" : ""}" data-open-modal="${p.id}">
+          ${p.brand === "imbo" ? '<span class="card-soon-ribbon is-sm">&#10022; Coming Soon</span>' : ""}
           <img src="${p.image}" alt="${p.name}" loading="lazy" />
           <strong>${p.name}</strong>
           <span>${p.brandLabel}</span>
@@ -808,10 +817,10 @@
     el.catalogueGrid.innerHTML = list
       .map(
         (p) => `
-        <article class="cat-card">
+        <article class="cat-card ${p.brand === "imbo" ? "is-imbo-soon" : ""}">
           <div class="cat-stage" style="background:${p.tint}">
             <span class="cat-chip" style="background:${p.accent}">${p.brandLabel}</span>
-            ${p.brand === "imbo" ? '<span class="cat-soon-pill">Coming Soon</span>' : ""}
+            ${p.brand === "imbo" ? '<span class="cat-soon-pill">&#10022; Coming Soon</span>' : ""}
             <img src="${p.image}" alt="${p.brandLabel} ${p.name}" loading="lazy" />
           </div>
           <h3>${p.name}</h3>

@@ -368,22 +368,65 @@ h4 {
 
 .coming-soon-pill {
   position: absolute;
-  bottom: 8px;
+  bottom: 10px;
   left: 50%;
-  transform: translateX(-50%) rotate(-4deg);
-  background: rgba(22, 17, 19, 0.9);
+  transform: translateX(-50%) rotate(-5deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #b91c1c 0%, #191314 100%);
   color: var(--imbo-yellow);
-  border: 1.5px solid rgba(255, 204, 0, 0.65);
-  font-size: 0.6rem;
+  border: 2px solid #ffcc00;
+  font-size: 0.68rem;
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
   white-space: nowrap;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 24px rgba(158, 11, 26, 0.35), 0 0 0 3px rgba(255, 204, 0, 0.25);
+  animation: soonGlow 2.4s ease-in-out infinite;
   pointer-events: none;
   z-index: 3;
+}
+
+.soon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffcc00;
+  box-shadow: 0 0 8px #ffcc00;
+}
+
+.world-launch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #b91c1c, #191314);
+  color: var(--imbo-yellow);
+  border: 1.5px solid #ffcc00;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(158, 11, 26, 0.22);
+  animation: soonGlow 2.4s ease-in-out infinite;
+}
+
+.world-launch-pill[hidden] {
+  display: none;
+}
+
+@keyframes soonGlow {
+  0%,
+  100% {
+    box-shadow: 0 8px 18px rgba(158, 11, 26, 0.3), 0 0 0 2px rgba(255, 204, 0, 0.22);
+  }
+  50% {
+    box-shadow: 0 12px 26px rgba(158, 11, 26, 0.45), 0 0 0 5px rgba(255, 204, 0, 0.45);
+  }
 }
 
 .flyer-factory-frame {
@@ -1430,20 +1473,21 @@ h4 {
 .stage-coming-soon {
   position: absolute;
   left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%) rotate(-3deg);
-  background: linear-gradient(135deg, #9e0b1a, #191314);
+  bottom: 14px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: linear-gradient(135deg, #b91c1c 0%, #191314 100%);
   color: var(--imbo-yellow);
-  border: 1.5px solid rgba(255, 204, 0, 0.78);
+  border: 2px solid #ffcc00;
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 0.96rem;
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  padding: 6px 16px;
+  padding: 8px 20px;
   border-radius: 999px;
   white-space: nowrap;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 28px rgba(158, 11, 26, 0.36), 0 0 0 4px rgba(255, 204, 0, 0.32);
+  animation: soonGlow 2.4s ease-in-out infinite;
   pointer-events: none;
   z-index: 4;
 }
@@ -2163,22 +2207,49 @@ h4 {
 }
 
 .card-soon-ribbon,
-.cat-soon-pill {
+.cat-soon-pill,
+.frame-soon-badge,
+.claw-soon-tag {
   position: absolute;
   top: 10px;
   right: 10px;
-  background: rgba(22, 17, 19, 0.88);
+  background: linear-gradient(135deg, #b91c1c 0%, #191314 100%);
   color: var(--imbo-yellow);
-  border: 1px solid rgba(255, 204, 0, 0.65);
-  font-size: 0.62rem;
+  border: 1.5px solid #ffcc00;
+  font-size: 0.64rem;
   font-weight: 900;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
-  z-index: 3;
+  box-shadow: 0 6px 16px rgba(158, 11, 26, 0.28);
+  z-index: 4;
   pointer-events: none;
+}
+
+.frame-soon-badge {
+  top: auto;
+  bottom: 8px;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.56rem;
+  padding: 3px 9px;
+}
+
+.claw-soon-tag {
+  top: auto;
+  bottom: 6px;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.56rem;
+  padding: 3px 9px;
+}
+
+.claw-soon-tag[hidden] {
+  display: none;
 }
 
 .card-soon-ribbon.is-sm {
@@ -2186,6 +2257,10 @@ h4 {
   right: 7px;
   font-size: 0.54rem;
   padding: 3px 7px;
+}
+
+.cat-card.is-imbo-soon {
+  border-color: rgba(255, 204, 0, 0.55);
 }
 
 .cat-card h3 {
@@ -2362,6 +2437,7 @@ h4 {
 }
 
 .claw-held-pack {
+  position: relative;
   margin: -118px auto 0;
   width: 138px;
   aspect-ratio: 2 / 3;
@@ -2915,14 +2991,14 @@ h4 {
   }
 
   .coming-soon-pill {
-    font-size: 0.52rem;
-    padding: 3px 8px;
-    bottom: 5px;
+    font-size: 0.54rem;
+    padding: 3px 9px;
+    bottom: 6px;
   }
 
   .stage-coming-soon {
-    font-size: 0.68rem;
-    padding: 4px 12px;
+    font-size: 0.74rem;
+    padding: 5px 14px;
     bottom: 10px;
   }
 

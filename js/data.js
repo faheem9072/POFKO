@@ -36,8 +36,8 @@ window.UMAIBOZ_DATA = {
       id: "imbo",
       label: "Imbo",
       logo: "assets/logos/imbo-logo.png",
-      badge: "FUN KA FULL ON • ₹5/- PACKS • COMING SOON",
-      headline: "Street Crunch, Pure Masti.",
+      badge: "NEW LAUNCH • COMING SOON • ₹5/- PACKS",
+      headline: "Street Crunch, Coming Soon!",
       description:
         "Bold Ruby Red & Sunshine Gold energy — crunchy corn rings, Mandi spice rice, Yummy Pasta, Katori Fried Chips, and interactive Pani Puri kits.",
       bg: "#fff1f2",
@@ -66,9 +66,9 @@ window.UMAIBOZ_DATA = {
     {
       id: "promo",
       season: "FEATURED PROMO",
-      title: "Two Worlds, One Crunch — Imbo & POFAK Dubai",
+      title: "Two Worlds, One Crunch — Imbo Coming Soon!",
       subtitle:
-        "Explore crunchy ₹5/- Imbo packs and oven-baked POFAK Dubai corn balls & curls from Umaiboz.",
+        "Enjoy baked POFAK Dubai snacks today & get ready for the all-new crunchy ₹5/- Imbo launch from Umaiboz.",
       ctaText: "Switch Worlds Below",
       ctaHref: "#two-worlds",
       blockBg: "#ffe4e6",
