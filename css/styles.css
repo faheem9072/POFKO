@@ -368,26 +368,36 @@ h4 {
 
 .coming-soon-pill {
   position: absolute;
-  bottom: 10px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%) rotate(-5deg);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: linear-gradient(135deg, #b91c1c 0%, #191314 100%);
-  color: var(--imbo-yellow);
-  border: 2px solid #ffcc00;
-  font-size: 0.68rem;
+  gap: 6px;
+  background: linear-gradient(125deg, #9e0b1a 0%, #d61a2b 48%, #191314 100%);
+  color: #fff;
+  border: 1.5px solid #ffcc00;
+  font-size: 0.64rem;
   font-weight: 900;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: 5px 14px;
+  border-radius: 6px;
   white-space: nowrap;
-  box-shadow: 0 10px 24px rgba(158, 11, 26, 0.35), 0 0 0 3px rgba(255, 204, 0, 0.25);
-  animation: soonGlow 2.4s ease-in-out infinite;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(158, 11, 26, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  animation: soonGlow 2.6s ease-in-out infinite;
   pointer-events: none;
   z-index: 3;
+}
+
+.coming-soon-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 232, 130, 0.55) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: foilGleam 3.2s ease-in-out infinite;
 }
 
 .soon-dot {
@@ -401,22 +411,43 @@ h4 {
 .world-launch-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: linear-gradient(135deg, #b91c1c, #191314);
-  color: var(--imbo-yellow);
+  gap: 6px;
+  background: linear-gradient(120deg, #9e0b1a, #d61a2b 55%, #191314);
+  color: #ffcc00;
   border: 1.5px solid #ffcc00;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 900;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 4px 11px;
-  border-radius: 999px;
-  box-shadow: 0 6px 14px rgba(158, 11, 26, 0.22);
-  animation: soonGlow 2.4s ease-in-out infinite;
+  padding: 4px 12px;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(158, 11, 26, 0.25);
+  animation: soonGlow 2.6s ease-in-out infinite;
+}
+
+.world-launch-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: foilGleam 3.2s ease-in-out infinite;
 }
 
 .world-launch-pill[hidden] {
   display: none;
+}
+
+@keyframes foilGleam {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
 }
 
 @keyframes soonGlow {
@@ -1470,26 +1501,107 @@ h4 {
   filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.22));
 }
 
+.stage-brackets {
+  position: absolute;
+  inset: 20px 26px 34px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.world-imbo .stage-brackets {
+  opacity: 1;
+}
+
+.stage-brackets i {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(214, 26, 43, 0.45);
+  border-style: solid;
+  border-width: 0;
+}
+
+.stage-brackets i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 3px;
+  border-left-width: 3px;
+  border-top-left-radius: 10px;
+}
+
+.stage-brackets i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 3px;
+  border-right-width: 3px;
+  border-top-right-radius: 10px;
+}
+
+.stage-brackets i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 3px;
+  border-left-width: 3px;
+  border-bottom-left-radius: 10px;
+}
+
+.stage-brackets i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 3px;
+  border-right-width: 3px;
+  border-bottom-right-radius: 10px;
+}
+
 .stage-coming-soon {
   position: absolute;
   left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%) rotate(-4deg);
-  background: linear-gradient(135deg, #b91c1c 0%, #191314 100%);
-  color: var(--imbo-yellow);
+  bottom: 12px;
+  transform: translateX(-50%) rotate(-5deg);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: linear-gradient(125deg, #9e0b1a 0%, #d61a2b 45%, #191314 100%);
+  color: #fff;
   border: 2px solid #ffcc00;
-  font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 900;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  padding: 8px 20px;
-  border-radius: 999px;
+  outline: 2px solid rgba(25, 19, 20, 0.85);
+  padding: 6px 22px 7px;
+  border-radius: 10px;
   white-space: nowrap;
-  box-shadow: 0 14px 28px rgba(158, 11, 26, 0.36), 0 0 0 4px rgba(255, 204, 0, 0.32);
-  animation: soonGlow 2.4s ease-in-out infinite;
+  overflow: hidden;
+  box-shadow: 0 16px 32px rgba(158, 11, 26, 0.38), 0 0 0 5px rgba(255, 204, 0, 0.28);
+  animation: soonGlow 2.6s ease-in-out infinite;
   pointer-events: none;
   z-index: 4;
+}
+
+.stage-coming-soon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 238, 150, 0.55) 50%, transparent 78%);
+  transform: translateX(-125%);
+  animation: foilGleam 3s ease-in-out infinite;
+}
+
+.scs-kicker {
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #ffcc00;
+  line-height: 1;
+}
+
+.scs-main {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fff;
+  line-height: 1.05;
 }
 
 .stage-coming-soon[hidden] {
@@ -1873,6 +1985,7 @@ h4 {
 
 .tilted-card {
   position: relative;
+  overflow: hidden;
   flex: none;
   width: 262px;
   scroll-snap-align: start;
@@ -2016,6 +2129,7 @@ h4 {
 
 .mood-card {
   position: relative;
+  overflow: hidden;
   background: var(--bg-base);
   border: 1px solid var(--border-soft);
   border-radius: 20px;
@@ -2173,6 +2287,7 @@ h4 {
 
 .cat-stage {
   position: relative;
+  overflow: hidden;
   border-radius: 18px;
   padding: 18px 12px;
   display: grid;
@@ -2207,45 +2322,57 @@ h4 {
 }
 
 .card-soon-ribbon,
-.cat-soon-pill,
-.frame-soon-badge,
-.claw-soon-tag {
+.cat-soon-pill {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  background: linear-gradient(135deg, #b91c1c 0%, #191314 100%);
-  color: var(--imbo-yellow);
-  border: 1.5px solid #ffcc00;
-  font-size: 0.64rem;
+  top: 18px;
+  right: -34px;
+  width: 142px;
+  text-align: center;
+  transform: rotate(38deg);
+  background: linear-gradient(90deg, #191314 0%, #b91c1c 50%, #191314 100%);
+  color: #ffcc00;
+  border-top: 1.5px solid #ffcc00;
+  border-bottom: 1.5px solid #ffcc00;
+  font-size: 0.56rem;
   font-weight: 900;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(158, 11, 26, 0.28);
+  padding: 4px 0;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
   z-index: 4;
   pointer-events: none;
 }
 
-.frame-soon-badge {
-  top: auto;
-  bottom: 8px;
-  right: auto;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.56rem;
-  padding: 3px 9px;
+.card-soon-ribbon::after,
+.cat-soon-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(-125%);
+  animation: foilGleam 3.4s ease-in-out infinite;
 }
 
+.frame-soon-badge,
 .claw-soon-tag {
-  top: auto;
-  bottom: 6px;
-  right: auto;
+  position: absolute;
+  bottom: 7px;
   left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.56rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: linear-gradient(125deg, #9e0b1a, #191314);
+  color: #ffcc00;
+  border: 1.5px solid #ffcc00;
+  font-size: 0.54rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   padding: 3px 9px;
+  border-radius: 5px;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+  z-index: 4;
+  pointer-events: none;
 }
 
 .claw-soon-tag[hidden] {
@@ -2253,10 +2380,11 @@ h4 {
 }
 
 .card-soon-ribbon.is-sm {
-  top: 7px;
-  right: 7px;
-  font-size: 0.54rem;
-  padding: 3px 7px;
+  top: 13px;
+  right: -36px;
+  width: 126px;
+  font-size: 0.48rem;
+  padding: 3px 0;
 }
 
 .cat-card.is-imbo-soon {
@@ -2991,23 +3119,35 @@ h4 {
   }
 
   .coming-soon-pill {
-    font-size: 0.54rem;
-    padding: 3px 9px;
+    font-size: 0.52rem;
+    padding: 3px 10px;
     bottom: 6px;
   }
 
+  .stage-brackets {
+    inset: 14px 18px 26px;
+  }
+
   .stage-coming-soon {
-    font-size: 0.74rem;
-    padding: 5px 14px;
-    bottom: 10px;
+    padding: 4px 14px 5px;
+    bottom: 8px;
+  }
+
+  .scs-kicker {
+    font-size: 0.46rem;
+  }
+
+  .scs-main {
+    font-size: 0.78rem;
   }
 
   .cat-soon-pill,
   .card-soon-ribbon {
-    top: 6px;
-    right: 6px;
-    font-size: 0.52rem;
-    padding: 2px 6px;
+    top: 12px;
+    right: -36px;
+    width: 124px;
+    font-size: 0.48rem;
+    padding: 3px 0;
   }
 
   .ny-packs-row img {
