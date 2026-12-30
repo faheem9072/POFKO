@@ -52,6 +52,7 @@ footer {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -1819,6 +1820,7 @@ h4 {
 
 .story-frame img {
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 4;
   object-fit: contain;
   padding: 6px;
@@ -2887,6 +2889,7 @@ h4 {
 
 .about-factory-media img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
@@ -3399,6 +3402,18 @@ h4 {
 
   .story-collage-frames {
     gap: 10px;
+  }
+
+  .story-frame img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 210px;
+    padding: 8px;
+  }
+
+  .story-frame.sf-2,
+  .story-frame.sf-4 {
+    margin-top: 10px;
   }
 
   .story-content-col h2,
